@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Supabase Edge Functions run on Deno and are checked by the Supabase CLI.
     "supabase/functions/**",
+    // Private, gitignored working files.
+    ".private/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
