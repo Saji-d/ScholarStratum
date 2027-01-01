@@ -257,9 +257,11 @@
     "email": {
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      // ScholarStratum: disabled. Supabase's default SMTP only mails project members, so public email
-      // sign-in would not work and open email sign-up invites abuse. Sign-in is OAuth only.
-      "enabled": false,
+      // ScholarStratum: enabled ONLY for the local stack, so automated tests can sign in throwaway
+      // users created with the local admin API. Production is OAuth only: the "remotes.production"
+      // block at the end of this file turns email off for the hosted project (Supabase's default
+      // SMTP only mails project members, and open email sign-up invites abuse).
+      "enabled": true,
       // If enabled, a user will be required to confirm any email change on both the old, and new email
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
@@ -506,6 +508,17 @@
       // formatted with uppercase keywords, indent 2, max width 180, trailing commas,
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
+    },
+  },
+  // Overrides applied only when targeting the hosted production project.
+  "remotes": {
+    "production": {
+      "project_id": "qhddiqvtpwndkwlppyqk",
+      "auth": {
+        "email": {
+          "enabled": false,
+        },
+      },
     },
   },
 }
