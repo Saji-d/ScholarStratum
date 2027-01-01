@@ -1,0 +1,1903 @@
+{
+  "model": {
+    "id": "Supabase/gte-small",
+    "revision": "93b36ff09519291b77d6000d2e86bd8565378086",
+    "dtype": "fp32",
+    "dimensions": 384,
+    "pooling": "mean",
+    "normalize": true,
+    "indexVersion": "gte-small/384/mean/l2/v1"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "platform": "linux",
+    "cpu": "AMD Ryzen 5 5500U with Radeon Graphics"
+  },
+  "counts": {
+    "positives": 35,
+    "negatives": 10
+  },
+  "dense": {
+    "recall": {
+      "1": 0.2857142857142857,
+      "3": 0.5142857142857142,
+      "5": 0.5428571428571428,
+      "10": 0.6285714285714286
+    },
+    "mrrAt10": 0.40773242630385487,
+    "meanGoldPassageCoverageAt10": 0.580952380952381,
+    "top1PageAttribution": {
+      "correct": 15,
+      "sameDocument": 33
+    },
+    "sqlMs": {
+      "n": 45,
+      "min": 5.197509999998147,
+      "p50": 13.694996999998693,
+      "p95": 87.1875779999973,
+      "max": 7879.540158000003
+    },
+    "top1Score": {
+      "positives": {
+        "n": 35,
+        "min": 0.835186302661896,
+        "p50": 0.89630925655365,
+        "p95": 0.930991649627686,
+        "max": 0.958604097366333
+      },
+      "negatives": {
+        "n": 10,
+        "min": 0.764650344848633,
+        "p50": 0.819496512413025,
+        "p95": 0.90432596206665,
+        "max": 0.90432596206665
+      }
+    },
+    "noHit": {
+      "positives": 0,
+      "negatives": 0
+    }
+  },
+  "lexical": {
+    "recall": {
+      "1": 0.11428571428571428,
+      "3": 0.37142857142857144,
+      "5": 0.42857142857142855,
+      "10": 0.6285714285714286
+    },
+    "mrrAt10": 0.26792517006802724,
+    "meanGoldPassageCoverageAt10": 0.6142857142857143,
+    "top1PageAttribution": {
+      "correct": 10,
+      "sameDocument": 31
+    },
+    "sqlMs": {
+      "n": 45,
+      "min": 7.625251000004937,
+      "p50": 27.98812999999791,
+      "p95": 86.9608189999999,
+      "max": 15315.080976999998
+    },
+    "top1Score": {
+      "positives": {
+        "n": 35,
+        "min": 0.4,
+        "p50": 1.3,
+        "p95": 2.5,
+        "max": 2.8
+      },
+      "negatives": {
+        "n": 10,
+        "min": 0.2,
+        "p50": 0.6,
+        "p95": 1.9,
+        "max": 1.9
+      }
+    },
+    "noHit": {
+      "positives": 0,
+      "negatives": 0
+    }
+  },
+  "denseAbstention": {
+    "threshold": 0.8279287815093995,
+    "calibration": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 15,
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.8888888888888888
+    },
+    "holdout": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 3,
+      "tn": 20,
+      "precision": 1,
+      "recall": 0.4,
+      "f1": 0.5714285714285714
+    },
+    "all": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 4,
+      "tn": 35,
+      "precision": 1,
+      "recall": 0.6,
+      "f1": 0.75
+    }
+  },
+  "lexicalAbstention": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 10,
+    "tn": 35,
+    "precision": null,
+    "recall": 0,
+    "f1": 0
+  },
+  "embeddingMs": {
+    "n": 45,
+    "min": 29.36818000000494,
+    "p50": 98.30360800000199,
+    "p95": 838.3708020000049,
+    "max": 4944.067771999995
+  },
+  "ingestionMs": {
+    "document": {
+      "n": 5,
+      "min": 3614.0696980000002,
+      "p50": 10049.058154,
+      "p95": 13309.082047999997,
+      "max": 13309.082047999997
+    },
+    "passage": {
+      "n": 377,
+      "min": 12.037832000000435,
+      "p50": 103.60634100000061,
+      "p95": 202.41253499999584,
+      "max": 293.33355200000005
+    }
+  },
+  "ingestion": [
+    {
+      "document": "2309.15217v2.pdf",
+      "id": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+      "pages": 8,
+      "elapsedMs": 3614.0696980000002,
+      "passageMs": [
+        94.57319299999995, 104.23526700000002, 72.9991070000001, 131.84999900000003, 92.93459700000017,
+        43.68213700000001, 94.859868, 110.95837099999994, 114.37209299999995, 78.18475800000033, 88.56430600000022,
+        67.4780880000003, 106.35109999999986, 102.42956299999969, 110.52365499999996, 37.23894500000006,
+        77.17557899999974, 12.390200999999706, 12.961908000000221, 26.07676900000024, 12.037832000000435,
+        72.96392000000014, 76.34187299999985, 50.10818700000027, 93.76360299999988, 102.13433099999975,
+        59.345122000000174, 76.72721599999977, 102.57388700000001, 167.64414699999998, 127.95313900000019,
+        124.14232200000015, 112.26286200000004, 51.77653999999984, 136.94536900000048, 91.30587999999989,
+        72.38373700000011, 93.00871799999913, 66.76027400000021, 109.84903199999917, 43.834256000000096
+      ]
+    },
+    {
+      "document": "2311.09476v2.pdf",
+      "id": "584a74ce-1a95-4624-8147-118a2822474b",
+      "pages": 17,
+      "elapsedMs": 10049.058154,
+      "passageMs": [
+        33.978634000000056, 89.01496299999963, 70.66172199999983, 93.26174900000024, 82.10579400000006,
+        93.48912100000052, 86.44619899999998, 62.80129500000021, 158.19454700000006, 131.72615400000086,
+        55.8455469999999, 98.21369600000071, 105.77120700000069, 72.02632700000049, 94.66984600000069, 51.7769500000004,
+        41.87383899999986, 142.44348400000035, 65.16326600000048, 130.79611600000044, 136.00484999999935,
+        107.48884400000043, 161.67938400000003, 28.919223999999303, 177.1474790000002, 147.141799, 159.1344850000005,
+        213.23807899999974, 132.36266499999965, 80.8193680000004, 33.95066200000019, 210.79078500000014,
+        171.50345599999946, 168.14819499999976, 262.41059700000005, 258.71581100000003, 178.41488899999968,
+        45.293250999999145, 190.72653099999843, 59.28156200000012, 293.33355200000005, 168.99046799999996,
+        235.65050900000097, 129.6097899999986, 55.26278900000034, 96.79953699999896, 23.559040000000095,
+        114.94817799999873, 34.203262000000905, 111.88645600000018, 94.07283100000132, 106.77727099999902,
+        123.91892800000096, 102.637619000001, 56.676948999998785, 85.34338199999911, 116.97890000000007,
+        148.1549759999998, 103.27350800000022, 137.12238600000092, 168.31218699999954, 200.17370599999958,
+        131.14619200000016, 200.351224, 207.90125099999932, 162.15974800000004, 170.38425800000005, 127.1281799999997,
+        183.67901999999958, 112.15946600000098, 130.97553700000026, 241.66811299999972, 155.2822789999991,
+        256.3027829999992, 125.5958869999995, 103.60634100000061, 101.27037800000107, 85.84662800000115
+      ]
+    },
+    {
+      "document": "2505.19001v2.pdf",
+      "id": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+      "pages": 26,
+      "elapsedMs": 10116.246387999998,
+      "passageMs": [
+        135.99955099999897, 94.95894699999917, 47.380300000000716, 151.11403299999984, 136.92454999999973,
+        96.90112000000045, 96.61375300000145, 103.9855520000001, 107.65340699999797, 98.83289399999921,
+        107.49287200000254, 96.9948089999998, 69.91244700000243, 108.10612799999944, 152.99115299999903,
+        116.8110119999983, 82.54653300000064, 14.575166999999055, 126.1088920000002, 160.92909800000052,
+        105.95929500000057, 113.92061500000273, 64.99663899999723, 72.27123299999948, 106.77699999999822,
+        126.31709799999953, 44.11827699999776, 87.52541099999871, 202.8706549999988, 95.56949799999711,
+        105.03965700000117, 66.85247900000104, 65.56049200000052, 63.6614210000007, 110.71413699999903,
+        75.98543699999937, 58.69567800000004, 87.63435799999934, 69.27443399999902, 71.2489999999998, 78.84197799999674,
+        60.34526399999959, 38.85580000000118, 63.27178999999887, 68.11588200000187, 72.26287800000136,
+        16.517189999998664, 53.94770900000003, 51.57460499999797, 28.433740000000398, 38.65344499999992,
+        30.441659000000072, 75.96481700000004, 97.07575299999735, 94.58741000000009, 91.879359999999, 89.01702800000203,
+        67.81670200000008, 57.17898400000195, 115.63630800000101, 74.74001800000042, 36.94831200000044,
+        88.97417599999972, 97.01199199999974, 69.78473500000109, 85.49842700000227, 70.34539099999893,
+        61.249744000000646, 47.21607800000129, 65.90442600000097, 69.09747799999968, 85.31441700000141,
+        89.25757499999963, 125.45141199999853, 119.47950599999967, 125.01245800000106, 96.53100600000107,
+        78.75571500000297, 53.53903200000059, 68.44488699999783, 84.02268099999856, 72.91251299999931,
+        68.91625299999941, 68.55388500000117, 55.94409500000256, 61.30575099999987, 79.99405900000056,
+        117.4180669999987, 112.86875499999951, 75.4963459999999, 63.58229999999821, 104.32284400000208,
+        100.41124499999933, 91.8216109999994, 67.25792000000001, 173.5065459999969, 38.75662100000045,
+        17.40282400000069, 16.069547999999486, 17.310358000002452, 59.89892499999769, 24.235948000001372,
+        18.069461000002775, 171.77063400000043, 141.23028800000247, 189.1194859999996, 108.7951690000009,
+        134.15343099999882, 83.6495900000009, 98.20167399999991
+      ]
+    },
+    {
+      "document": "2507.13910v1.pdf",
+      "id": "f86020ef-244f-441f-a538-052b18ea5197",
+      "pages": 12,
+      "elapsedMs": 5656.905307999998,
+      "passageMs": [
+        24.466076000000612, 76.06888500000059, 66.44829100000061, 114.29498700000113, 87.2281359999979,
+        90.51042799999777, 78.29005999999936, 57.51860900000247, 83.64148600000044, 104.70686399999977,
+        148.13069100000212, 116.31106100000034, 133.0927929999998, 69.34965699999884, 144.81513500000074,
+        152.69371799999863, 69.36668000000282, 162.81126700000095, 164.80950799999846, 35.54471300000296,
+        131.55056100000002, 63.790876999999455, 151.9502440000033, 162.65909800000009, 155.52920000000086,
+        109.60891600000105, 139.20037799999773, 147.95887399999992, 81.6163549999983, 123.33422700000301,
+        54.7609360000024, 154.0272929999992, 133.06588199999896, 75.84420799999862, 139.6147060000003,
+        149.01972100000057, 124.62960000000021, 166.58826000000045, 147.7595250000013, 286.8346950000014,
+        81.1596669999999, 117.26205000000118, 105.6594359999981, 33.67943599999853, 86.15612799999872,
+        104.90557199999967, 75.37818200000038, 101.26790500000061, 96.61061800000243
+      ]
+    },
+    {
+      "document": "2601.12904v1.pdf",
+      "id": "44600357-5f81-4fbc-95c8-88463e081d00",
+      "pages": 28,
+      "elapsedMs": 13309.082047999997,
+      "passageMs": [
+        148.51023300000088, 165.01191200000176, 224.02011499999935, 163.11006599999746, 111.23860600000262,
+        124.1644460000025, 114.89986799999679, 106.55969800000094, 124.22993000000133, 119.2003850000001,
+        98.41945799999667, 112.13139299999966, 97.7511169999998, 105.39878999999928, 90.66612400000304,
+        115.00362500000483, 125.78531799999473, 196.0364899999986, 52.3856089999972, 13.281075999999302,
+        135.36432399999467, 100.13076300000102, 127.22558700000081, 123.20143400000234, 122.84612899999775,
+        50.44821399999637, 142.91410000000178, 268.6686499999996, 163.15081400000054, 138.61313099999825,
+        132.19666000000143, 81.49838999999338, 165.37137700000312, 110.3027860000002, 288.151850000002,
+        209.30694599999697, 54.676784999996016, 210.44812600000296, 159.91798600000038, 109.30101099999592,
+        142.08013600000413, 141.64364499999647, 151.0933440000008, 88.48908400000073, 185.33924800000386,
+        149.0332780000026, 162.89436600000045, 130.8997040000031, 53.71427499999845, 148.94046099999832,
+        135.6433240000042, 114.966806000004, 52.283815000002505, 12.520008999999845, 156.32540500000323,
+        175.169077999999, 161.70072600000276, 107.85899900000368, 69.83434999999736, 106.81772800000181,
+        132.37178400000266, 104.42088099999819, 139.92191099999764, 45.754689000001235, 151.9186849999969,
+        137.20113699999638, 114.00479600000108, 220.2876580000011, 150.65238699999463, 160.00985099999525,
+        221.8076179999989, 192.77239399999962, 137.28423499999917, 138.5685469999953, 168.35229499999696,
+        119.23232700000517, 76.00602700000309, 139.92505700000038, 202.41253499999584, 97.25708799999848,
+        146.24509500000568, 177.35178900000028, 167.04629199999908, 86.6582219999982, 112.08489499999996,
+        160.8948539999983, 89.59921600000234, 144.6939659999989, 33.700826000000234, 98.07051500000671,
+        81.70385199999873, 70.26206300000194, 125.59138999999413, 81.12258599999768, 84.32630799999606,
+        87.28668800000014, 60.37457100000029, 157.5647220000028, 67.47673599999689
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "q01",
+      "category": "technical",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 4944.067771999995,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 10,
+          "pages": [1, 2]
+        },
+        "topScore": 0.903266131877899,
+        "sqlMs": 7879.540158000003
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 1,
+          "pages": [0, 0]
+        },
+        "topScore": 0.9,
+        "sqlMs": 15315.080976999998
+      }
+    },
+    {
+      "id": "q02",
+      "category": "factual",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 3096.7901300000085,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 14,
+          "pages": [2, 3]
+        },
+        "topScore": 0.909667193889618,
+        "sqlMs": 173.65597900000284
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 25,
+          "pages": [4, 4]
+        },
+        "topScore": 2.2,
+        "sqlMs": 174.0662980000052
+      }
+    },
+    {
+      "id": "q03",
+      "category": "paraphrase",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 752.105773999996,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 10,
+          "pages": [1, 2]
+        },
+        "topScore": 0.863687515258789,
+        "sqlMs": 30.38034200000402
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 32,
+          "pages": [5, 5]
+        },
+        "topScore": 0.5,
+        "sqlMs": 67.45698000000266
+      }
+    },
+    {
+      "id": "q04",
+      "category": "technical",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 838.3708020000049,
+      "dense": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 27,
+          "pages": [4, 4]
+        },
+        "topScore": 0.892907559871674,
+        "sqlMs": 7.94365500001004
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 10,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 32,
+          "pages": [5, 5]
+        },
+        "topScore": 1.2,
+        "sqlMs": 13.212339999998221
+      }
+    },
+    {
+      "id": "q05",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 629.6862549999933,
+      "dense": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 16,
+          "pages": [3, 3]
+        },
+        "topScore": 0.876787185668945,
+        "sqlMs": 21.495129000002635
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 14,
+          "pages": [2, 3]
+        },
+        "topScore": 1.1,
+        "sqlMs": 41.4349540000112
+      }
+    },
+    {
+      "id": "q06",
+      "category": "paraphrase",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 2,
+      "embeddingMs": 536.621948,
+      "dense": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 0.5,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 16,
+          "pages": [3, 3]
+        },
+        "topScore": 0.835186302661896,
+        "sqlMs": 87.1875779999973
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 16,
+          "pages": [3, 3]
+        },
+        "topScore": 0.4,
+        "sqlMs": 17.252663000006578
+      }
+    },
+    {
+      "id": "q07",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 151.79959600001166,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 8,
+          "pages": [1, 1]
+        },
+        "topScore": 0.864143192768097,
+        "sqlMs": 14.410354999999981
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 62,
+          "pages": [15, 15]
+        },
+        "topScore": 1.6,
+        "sqlMs": 48.30496100000164
+      }
+    },
+    {
+      "id": "q08",
+      "category": "technical",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 84.07136999999057,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 33,
+          "pages": [5, 5]
+        },
+        "topScore": 0.910442113876343,
+        "sqlMs": 11.302344000010635
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 20,
+          "pages": [3, 3]
+        },
+        "topScore": 1.5,
+        "sqlMs": 17.28986299999815
+      }
+    },
+    {
+      "id": "q09",
+      "category": "factual",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 65.57799199999135,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 47,
+          "pages": [8, 8]
+        },
+        "topScore": 0.915600955486298,
+        "sqlMs": 12.69852499999979
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 3,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 38,
+          "pages": [6, 6]
+        },
+        "topScore": 1.5,
+        "sqlMs": 21.84499300000607
+      }
+    },
+    {
+      "id": "q10",
+      "category": "paraphrase",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 111.38096199999563,
+      "dense": {
+        "returned": 10,
+        "goldRank": 7,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 33,
+          "pages": [5, 5]
+        },
+        "topScore": 0.836361050605774,
+        "sqlMs": 14.65770500000508
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 38,
+          "pages": [6, 6]
+        },
+        "topScore": 0.9,
+        "sqlMs": 22.025746999992407
+      }
+    },
+    {
+      "id": "q11",
+      "category": "technical",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 43.78635999999824,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 15,
+          "pages": [2, 2]
+        },
+        "topScore": 0.846139252185822,
+        "sqlMs": 9.024957999994513
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 33,
+          "pages": [5, 5]
+        },
+        "topScore": 1.2,
+        "sqlMs": 7.625251000004937
+      }
+    },
+    {
+      "id": "q12",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 2,
+      "embeddingMs": 138.10820600000443,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 0,
+          "pages": [0, 0]
+        },
+        "topScore": 0.89630925655365,
+        "sqlMs": 16.685805999994045
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 12,
+          "pages": [2, 2]
+        },
+        "topScore": 1.9,
+        "sqlMs": 36.378773000004
+      }
+    },
+    {
+      "id": "q13",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 78.60204499999236,
+      "dense": {
+        "returned": 10,
+        "goldRank": 9,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 47,
+          "pages": [8, 8]
+        },
+        "topScore": 0.919835925102234,
+        "sqlMs": 11.83510500000557
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 4,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 47,
+          "pages": [8, 8]
+        },
+        "topScore": 1.3,
+        "sqlMs": 24.402539999995497
+      }
+    },
+    {
+      "id": "q14",
+      "category": "paraphrase",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 88.38781700000982,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 0,
+          "pages": [0, 0]
+        },
+        "topScore": 0.842948019504547,
+        "sqlMs": 8.24327400000766
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 1,
+          "pages": [0, 0]
+        },
+        "topScore": 1.1,
+        "sqlMs": 57.16197000000102
+      }
+    },
+    {
+      "id": "q15",
+      "category": "factual",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 180.623402000012,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 104,
+          "pages": [20, 20]
+        },
+        "topScore": 0.91322660446167,
+        "sqlMs": 8.937321999997948
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 13,
+          "pages": [3, 3]
+        },
+        "topScore": 0.9,
+        "sqlMs": 13.164830000008806
+      }
+    },
+    {
+      "id": "q16",
+      "category": "paraphrase",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 358.96105500000704,
+      "dense": {
+        "returned": 10,
+        "goldRank": 3,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 5,
+          "pages": [1, 1]
+        },
+        "topScore": 0.897109389305115,
+        "sqlMs": 14.058285999999498
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 18,
+          "pages": [3, 4]
+        },
+        "topScore": 1,
+        "sqlMs": 29.81535900000017
+      }
+    },
+    {
+      "id": "q17",
+      "category": "technical",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 82.09966699998768,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 37,
+          "pages": [8, 8]
+        },
+        "topScore": 0.915436506271362,
+        "sqlMs": 56.860868999996455
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 39,
+          "pages": [8, 8]
+        },
+        "topScore": 1.8,
+        "sqlMs": 35.526083999997354
+      }
+    },
+    {
+      "id": "q18",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 93.63618400000269,
+      "dense": {
+        "returned": 10,
+        "goldRank": 10,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 9,
+          "pages": [2, 2]
+        },
+        "topScore": 0.904256165027618,
+        "sqlMs": 20.138882999992347
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 10,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 9,
+          "pages": [2, 2]
+        },
+        "topScore": 2.5,
+        "sqlMs": 69.81286400000681
+      }
+    },
+    {
+      "id": "q19",
+      "category": "paraphrase",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 3,
+      "embeddingMs": 70.30170300000464,
+      "dense": {
+        "returned": 10,
+        "goldRank": 4,
+        "goldPassageCoverageAt10": 0.3333333333333333,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 82,
+          "pages": [17, 17]
+        },
+        "topScore": 0.854175567626953,
+        "sqlMs": 10.59303699999873
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 8,
+          "pages": [1, 1]
+        },
+        "topScore": 0.7,
+        "sqlMs": 26.256079999991925
+      }
+    },
+    {
+      "id": "q20",
+      "category": "technical",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 66.57073799999489,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 19,
+          "pages": [4, 4]
+        },
+        "topScore": 0.917680263519287,
+        "sqlMs": 16.96452500000305
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 19,
+          "pages": [4, 4]
+        },
+        "topScore": 2.2,
+        "sqlMs": 16.435060000003432
+      }
+    },
+    {
+      "id": "q21",
+      "category": "technical",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 32.858689000000595,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 104,
+          "pages": [20, 20]
+        },
+        "topScore": 0.880736231803894,
+        "sqlMs": 10.566105000005336
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 30,
+          "pages": [6, 6]
+        },
+        "topScore": 1.6,
+        "sqlMs": 15.16895600000862
+      }
+    },
+    {
+      "id": "q22",
+      "category": "factual",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 196.74896500000614,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 30,
+          "pages": [5, 5]
+        },
+        "topScore": 0.889935851097107,
+        "sqlMs": 13.95886800000153
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 4,
+          "pages": [0, 0]
+        },
+        "topScore": 0.8,
+        "sqlMs": 22.69363500000327
+      }
+    },
+    {
+      "id": "q23",
+      "category": "paraphrase",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 109.11574100000144,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 30,
+          "pages": [5, 5]
+        },
+        "topScore": 0.864076673984528,
+        "sqlMs": 15.646923000007519
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 6,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 23,
+          "pages": [4, 4]
+        },
+        "topScore": 1.5,
+        "sqlMs": 36.58170799999789
+      }
+    },
+    {
+      "id": "q24",
+      "category": "technical",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 99.44277199999487,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 9,
+          "pages": [1, 1]
+        },
+        "topScore": 0.915173888206482,
+        "sqlMs": 33.50931400000991
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 3,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 18,
+          "pages": [3, 3]
+        },
+        "topScore": 1.1,
+        "sqlMs": 34.62284900000668
+      }
+    },
+    {
+      "id": "q25",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 69.13988600000448,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 13,
+          "pages": [2, 2]
+        },
+        "topScore": 0.844867050647736,
+        "sqlMs": 38.08257900000899
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 12,
+          "pages": [2, 2]
+        },
+        "topScore": 0.5,
+        "sqlMs": 30.668921000004048
+      }
+    },
+    {
+      "id": "q26",
+      "category": "paraphrase",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 2,
+      "embeddingMs": 193.46417799999472,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 0.5,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 15,
+          "pages": [2, 2]
+        },
+        "topScore": 0.860584437847137,
+        "sqlMs": 5.197509999998147
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 0.5,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 26,
+          "pages": [4, 4]
+        },
+        "topScore": 1.2,
+        "sqlMs": 11.489388000001782
+      }
+    },
+    {
+      "id": "q27",
+      "category": "technical",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 29.36818000000494,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 19,
+          "pages": [3, 3]
+        },
+        "topScore": 0.909878969192505,
+        "sqlMs": 12.029063000009046
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 7,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 25,
+          "pages": [4, 4]
+        },
+        "topScore": 1.5,
+        "sqlMs": 17.842322999989847
+      }
+    },
+    {
+      "id": "q28",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 2,
+      "embeddingMs": 192.2708019999991,
+      "dense": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 0,
+          "pages": [0, 0]
+        },
+        "topScore": 0.922902345657349,
+        "sqlMs": 20.580432000002475
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 14,
+          "pages": [2, 2]
+        },
+        "topScore": 2,
+        "sqlMs": 49.102945999999065
+      }
+    },
+    {
+      "id": "q29",
+      "category": "factual",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 2,
+      "embeddingMs": 167.31146500000614,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 18,
+          "pages": [4, 4]
+        },
+        "topScore": 0.908271431922913,
+        "sqlMs": 13.694996999998693
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 4,
+          "pages": [1, 1]
+        },
+        "topScore": 1,
+        "sqlMs": 17.519438999996055
+      }
+    },
+    {
+      "id": "q30",
+      "category": "paraphrase",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 133.2342820000049,
+      "dense": {
+        "returned": 10,
+        "goldRank": 3,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 6,
+          "pages": [1, 1]
+        },
+        "topScore": 0.85926616191864,
+        "sqlMs": 9.99521100000129
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 7,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 6,
+          "pages": [1, 1]
+        },
+        "topScore": 1.4,
+        "sqlMs": 66.80582400001003
+      }
+    },
+    {
+      "id": "q31",
+      "category": "technical",
+      "split": "calibration",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 88.79183599998942,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 55,
+          "pages": [13, 13]
+        },
+        "topScore": 0.958604097366333,
+        "sqlMs": 9.662238000004436
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 8,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 55,
+          "pages": [13, 13]
+        },
+        "topScore": 2.8,
+        "sqlMs": 21.633872999998857
+      }
+    },
+    {
+      "id": "q32",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 48.3812559999933,
+      "dense": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 13,
+          "pages": [3, 3]
+        },
+        "topScore": 0.886537790298462,
+        "sqlMs": 8.736631000007037
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": 0,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 62,
+          "pages": [15, 15]
+        },
+        "topScore": 1.8,
+        "sqlMs": 86.9608189999999
+      }
+    },
+    {
+      "id": "q33",
+      "category": "factual",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 232.47423900000285,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 18,
+          "pages": [4, 4]
+        },
+        "topScore": 0.930991649627686,
+        "sqlMs": 5.757272999995621
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 10,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 68,
+          "pages": [16, 16]
+        },
+        "topScore": 1.3,
+        "sqlMs": 14.98098900000332
+      }
+    },
+    {
+      "id": "q34",
+      "category": "paraphrase",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 66.4238689999911,
+      "dense": {
+        "returned": 10,
+        "goldRank": 1,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": true,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 6,
+          "pages": [1, 1]
+        },
+        "topScore": 0.883808970451355,
+        "sqlMs": 23.934350999988965
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 3,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 30,
+          "pages": [7, 7]
+        },
+        "topScore": 1.2,
+        "sqlMs": 50.08986100000038
+      }
+    },
+    {
+      "id": "q35",
+      "category": "technical",
+      "split": "holdout",
+      "negative": false,
+      "totalGold": 1,
+      "embeddingMs": 98.30360800000199,
+      "dense": {
+        "returned": 10,
+        "goldRank": 2,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 12,
+          "pages": [3, 3]
+        },
+        "topScore": 0.929364442825317,
+        "sqlMs": 10.637540999989142
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": 4,
+        "goldPassageCoverageAt10": 1,
+        "topInGoldDoc": true,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 12,
+          "pages": [3, 3]
+        },
+        "topScore": 1.5,
+        "sqlMs": 20.465683999995235
+      }
+    },
+    {
+      "id": "q36",
+      "category": "negative",
+      "split": "calibration",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 94.88827300000412,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 56,
+          "pages": [13, 13]
+        },
+        "topScore": 0.77189302444458,
+        "sqlMs": 21.510528999991948
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 12,
+          "pages": [2, 2]
+        },
+        "topScore": 0.4,
+        "sqlMs": 30.57898999999452
+      }
+    },
+    {
+      "id": "q37",
+      "category": "negative",
+      "split": "calibration",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 264.17297499999404,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 39,
+          "pages": [7, 7]
+        },
+        "topScore": 0.764650344848633,
+        "sqlMs": 11.131649000002653
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 43,
+          "pages": [9, 9]
+        },
+        "topScore": 0.2,
+        "sqlMs": 27.98812999999791
+      }
+    },
+    {
+      "id": "q38",
+      "category": "negative",
+      "split": "calibration",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 92.23935299999721,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 36,
+          "pages": [8, 8]
+        },
+        "topScore": 0.819496512413025,
+        "sqlMs": 13.225586000000476
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 20,
+          "pages": [3, 3]
+        },
+        "topScore": 1.1,
+        "sqlMs": 34.374377000000095
+      }
+    },
+    {
+      "id": "q39",
+      "category": "negative",
+      "split": "calibration",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 124.89453499999945,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 79,
+          "pages": [16, 16]
+        },
+        "topScore": 0.90432596206665,
+        "sqlMs": 11.603876000008313
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 14,
+          "pages": [3, 3]
+        },
+        "topScore": 1.9,
+        "sqlMs": 25.35712400000193
+      }
+    },
+    {
+      "id": "q40",
+      "category": "negative",
+      "split": "calibration",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 57.946440999992774,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "1eedf4a1-6c04-427e-b149-91a9164fb07d",
+          "ordinal": 39,
+          "pages": [7, 7]
+        },
+        "topScore": 0.767490744590759,
+        "sqlMs": 18.19080500000564
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 60,
+          "pages": [14, 14]
+        },
+        "topScore": 0.4,
+        "sqlMs": 10.753160000007483
+      }
+    },
+    {
+      "id": "q41",
+      "category": "negative",
+      "split": "holdout",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 192.10718200000701,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 98,
+          "pages": [20, 20]
+        },
+        "topScore": 0.78603458404541,
+        "sqlMs": 18.91691399998672
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 59,
+          "pages": [12, 12]
+        },
+        "topScore": 0.5,
+        "sqlMs": 17.6408400000073
+      }
+    },
+    {
+      "id": "q42",
+      "category": "negative",
+      "split": "holdout",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 93.78874600000563,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "44600357-5f81-4fbc-95c8-88463e081d00",
+          "ordinal": 18,
+          "pages": [4, 4]
+        },
+        "topScore": 0.867531418800354,
+        "sqlMs": 20.081885000006878
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 29,
+          "pages": [5, 5]
+        },
+        "topScore": 1.1,
+        "sqlMs": 27.331181999994442
+      }
+    },
+    {
+      "id": "q43",
+      "category": "negative",
+      "split": "holdout",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 90.68492100000731,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 30,
+          "pages": [5, 5]
+        },
+        "topScore": 0.839861452579498,
+        "sqlMs": 13.172153999999864
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 26,
+          "pages": [4, 4]
+        },
+        "topScore": 0.6,
+        "sqlMs": 33.88277399999788
+      }
+    },
+    {
+      "id": "q44",
+      "category": "negative",
+      "split": "holdout",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 72.4209780000092,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "bc0a4375-eb5a-4abe-b9ce-193ac52b48c1",
+          "ordinal": 101,
+          "pages": [20, 20]
+        },
+        "topScore": 0.819997370243073,
+        "sqlMs": 11.918653999993694
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 15,
+          "pages": [2, 2]
+        },
+        "topScore": 1.3,
+        "sqlMs": 49.229126000005635
+      }
+    },
+    {
+      "id": "q45",
+      "category": "negative",
+      "split": "holdout",
+      "negative": true,
+      "totalGold": 0,
+      "embeddingMs": 51.464070999994874,
+      "dense": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "584a74ce-1a95-4624-8147-118a2822474b",
+          "ordinal": 35,
+          "pages": [6, 6]
+        },
+        "topScore": 0.886239409446716,
+        "sqlMs": 13.26603199999954
+      },
+      "lexical": {
+        "returned": 10,
+        "goldRank": null,
+        "goldPassageCoverageAt10": null,
+        "topInGoldDoc": false,
+        "correctTopPage": false,
+        "top": {
+          "documentId": "f86020ef-244f-441f-a538-052b18ea5197",
+          "ordinal": 29,
+          "pages": [5, 5]
+        },
+        "topScore": 1.1,
+        "sqlMs": 30.567106999995303
+      }
+    }
+  ]
+}

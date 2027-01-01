@@ -1,0 +1,457 @@
+[
+  {
+    "id": "q01",
+    "category": "technical",
+    "split": "calibration",
+    "query": "Ragas reference-free evaluation",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [0],
+      "snippet": "reference-free evaluation"
+    }
+  },
+  {
+    "id": "q02",
+    "category": "factual",
+    "split": "calibration",
+    "query": "Ragas answer relevance uses which OpenAI embedding model?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "text-embedding-ada-002 model"
+    }
+  },
+  {
+    "id": "q03",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "How does the first Ragas grounding check turn an elaborate reply into smaller units it can test?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "decompose longer sentences"
+    }
+  },
+  {
+    "id": "q04",
+    "category": "technical",
+    "split": "holdout",
+    "query": "Ragas context relevance insufficient information",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [3],
+      "snippet": "Insufficient Information"
+    }
+  },
+  {
+    "id": "q05",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What difficulty level is called for in the WikiEval question generation rules?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [3],
+      "snippet": "The question should be of moderate difficulty."
+    }
+  },
+  {
+    "id": "q06",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "When the WikiEval raters differed, how did they settle on a judgment?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [3],
+      "snippet": "Disagreements were resolved after a discussion"
+    }
+  },
+  {
+    "id": "q07",
+    "category": "factual",
+    "split": "holdout",
+    "query": "Which evaluation approach by Fu and colleagues averages token generation probabilities?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [1],
+      "snippet": "GPTScore (Fu et al., 2023)"
+    }
+  },
+  {
+    "id": "q08",
+    "category": "technical",
+    "split": "calibration",
+    "query": "ARES prediction-powered inference human annotations",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [0],
+      "snippet": "prediction-powered inference (PPI)"
+    }
+  },
+  {
+    "id": "q09",
+    "category": "factual",
+    "split": "calibration",
+    "query": "Roughly how large a human preference validation set does ARES require?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [2],
+      "snippet": "approximately 150 annotated datapoints"
+    }
+  },
+  {
+    "id": "q10",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "How does ARES get a hard irrelevant excerpt without leaving the original source?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [2],
+      "snippet": "randomly sample indomain passages from the same document"
+    }
+  },
+  {
+    "id": "q11",
+    "category": "technical",
+    "split": "holdout",
+    "query": "ARES DeBERTa judges",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [2],
+      "snippet": "fine-tune DeBERTa-v3-"
+    }
+  },
+  {
+    "id": "q12",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What retrieval condition must a generated ARES query pass to avoid being discarded?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [2],
+      "snippet": "original passage as the top result"
+    }
+  },
+  {
+    "id": "q13",
+    "category": "factual",
+    "split": "holdout",
+    "query": "How much does ARES reduce annotation requirements compared with the baseline?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [1],
+      "snippet": "78% less annotations"
+    }
+  },
+  {
+    "id": "q14",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "Why can ARES with FLAN-T5 XXL assess systems without calling a hosted service?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [4],
+      "snippet": "without relying on external APIs"
+    }
+  },
+  {
+    "id": "q15",
+    "category": "factual",
+    "split": "calibration",
+    "query": "What is the largest IVF speedup DARTH reports in its abstract?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [0],
+      "snippet": "up to 41.8x"
+    }
+  },
+  {
+    "id": "q16",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "Why can one fixed ANN search setting produce a poor result for the most challenging inputs?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [1],
+      "snippet": "for other, hard queries"
+    }
+  },
+  {
+    "id": "q17",
+    "category": "technical",
+    "split": "calibration",
+    "query": "DARTH adaptive prediction interval method",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [2],
+      "snippet": "adaptive prediction interval method"
+    }
+  },
+  {
+    "id": "q18",
+    "category": "factual",
+    "split": "holdout",
+    "query": "In the SIFT illustration, by about what time does the easy Query 2 already achieve perfect recall?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [2],
+      "snippet": "before 4ms"
+    }
+  },
+  {
+    "id": "q19",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "How much extra work did the stopping rule use compared with an oracle that knew when to halt?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [3],
+      "snippet": "only 5% more distance calculations"
+    }
+  },
+  {
+    "id": "q20",
+    "category": "technical",
+    "split": "holdout",
+    "query": "Tree based Hashing based Quantization based ANNS indices",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [4],
+      "snippet": "Tree-based"
+    }
+  },
+  {
+    "id": "q21",
+    "category": "technical",
+    "split": "holdout",
+    "query": "DARTH adaptive early termination HNSW IVF",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [0],
+      "snippet": "adaptive early termination strategy"
+    }
+  },
+  {
+    "id": "q22",
+    "category": "factual",
+    "split": "calibration",
+    "query": "In how many academic domains did PARK beat the competing approaches?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [0],
+      "snippet": "three out of four"
+    }
+  },
+  {
+    "id": "q23",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "What work can PARK avoid when pairing its graph with a different text encoder?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [1],
+      "snippet": "without requiring retraining"
+    }
+  },
+  {
+    "id": "q24",
+    "category": "technical",
+    "split": "calibration",
+    "query": "Random in-batch negatives dense retrieval training",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [1],
+      "snippet": "random in-batch negatives"
+    }
+  },
+  {
+    "id": "q25",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What does CtrlCE's calibrated control mechanism decide?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [2],
+      "snippet": "control mechanism that decides when personalization is beneficial"
+    }
+  },
+  {
+    "id": "q26",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "How does TransH loosen the geometric restrictions of TransE for complicated links in PARK?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [2],
+      "snippet": "relation-specific hyperplanes"
+    }
+  },
+  {
+    "id": "q27",
+    "category": "technical",
+    "split": "holdout",
+    "query": "PARK weighted sum BM25 dense similarity user similarity",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [3],
+      "snippet": "weighted sum of three scores"
+    }
+  },
+  {
+    "id": "q28",
+    "category": "factual",
+    "split": "holdout",
+    "query": "Which entities are vertices in PARK's academic knowledge graph?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [4],
+      "snippet": "papers, authors, institutions, or venues"
+    }
+  },
+  {
+    "id": "q29",
+    "category": "factual",
+    "split": "calibration",
+    "query": "What share of the measured FusionRAG inference time was spent in prefill?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [1],
+      "snippet": "95.53% of the total inference time"
+    }
+  },
+  {
+    "id": "q30",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "Why does joining saved chunks still hurt quality even after position IDs are corrected?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [1],
+      "snippet": "lack of cross-attention"
+    }
+  },
+  {
+    "id": "q31",
+    "category": "technical",
+    "split": "calibration",
+    "query": "FusionRAG asynchronous KVCache scheduler",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [4],
+      "snippet": "asynchronous KVCache and scheduler"
+    }
+  },
+  {
+    "id": "q32",
+    "category": "factual",
+    "split": "holdout",
+    "query": "After recomputing the top 15 percent of tokens, how much error remains at layer two?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [2],
+      "snippet": "over 50% of the KV deviation still remains"
+    }
+  },
+  {
+    "id": "q33",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What throughput improvement did FusionRAG report when serving multiple questions?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [4],
+      "snippet": "1.2-4.3×"
+    }
+  },
+  {
+    "id": "q34",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "How does Full Reuse skip the step of processing the whole prompt online?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [1],
+      "snippet": "stitching these saved KVCaches together"
+    }
+  },
+  {
+    "id": "q35",
+    "category": "technical",
+    "split": "holdout",
+    "query": "CacheBlend Cache-Craft Qwen generation quality",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [2],
+      "snippet": "recomputing only 15% of tokens"
+    }
+  },
+  {
+    "id": "q36",
+    "category": "negative",
+    "split": "calibration",
+    "query": "What enzyme catalyzes the first step of glycolysis?",
+    "gold": null
+  },
+  {
+    "id": "q37",
+    "category": "negative",
+    "split": "calibration",
+    "query": "What visa fee applies to a Canadian tourist visiting Nepal?",
+    "gold": null
+  },
+  {
+    "id": "q38",
+    "category": "negative",
+    "split": "calibration",
+    "query": "What TIFF compression setting did WikiEval use for scanned images?",
+    "gold": null
+  },
+  {
+    "id": "q39",
+    "category": "negative",
+    "split": "calibration",
+    "query": "What recall did DARTH achieve when searching a database of coral reef sonar recordings?",
+    "gold": null
+  },
+  {
+    "id": "q40",
+    "category": "negative",
+    "split": "calibration",
+    "query": "Which European city hosted the original 1896 Summer Olympics?",
+    "gold": null
+  },
+  {
+    "id": "q41",
+    "category": "negative",
+    "split": "holdout",
+    "query": "What was the salinity measured below the Ross Ice Shelf in June 2019?",
+    "gold": null
+  },
+  {
+    "id": "q42",
+    "category": "negative",
+    "split": "holdout",
+    "query": "What BLEU score did FusionRAG report for Korean-to-Thai translation?",
+    "gold": null
+  },
+  {
+    "id": "q43",
+    "category": "negative",
+    "split": "holdout",
+    "query": "Which grant paid for PARK's randomized trial with high-school history students?",
+    "gold": null
+  },
+  {
+    "id": "q44",
+    "category": "negative",
+    "split": "holdout",
+    "query": "How many floating-point operations does the United States GPS satellite clock need for its daily relativity correction?",
+    "gold": null
+  },
+  {
+    "id": "q45",
+    "category": "negative",
+    "split": "holdout",
+    "query": "What did ARES report as its mean opinion score for synthesized speech?",
+    "gold": null
+  }
+]

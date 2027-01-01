@@ -1,0 +1,64 @@
+{
+  "notice": "Unmodified arXiv PDFs distributed under their listed licenses. The repository MIT license does not apply to these papers.",
+  "papers": [
+    {
+      "file": "2309.15217v2.pdf",
+      "url": "https://arxiv.org/abs/2309.15217v2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "authors": ["Es, Shahul", "James, Jithin", "Espinosa-Anke, Luis", "Schockaert, Steven"],
+      "sha256": "6c24762a3f277fd120ed1adf34b01420ecf92f18ff6d1b5435fa0a09cb804ecb"
+    },
+    {
+      "file": "2311.09476v2.pdf",
+      "url": "https://arxiv.org/abs/2311.09476v2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+      "authors": ["Saad-Falcon, Jon", "Khattab, Omar", "Potts, Christopher", "Zaharia, Matei"],
+      "sha256": "16f092b08cce88da551a15a978b51721199e93dc95df406089813411fa51ebec"
+    },
+    {
+      "file": "2505.19001v2.pdf",
+      "url": "https://arxiv.org/abs/2505.19001v2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DARTH: Declarative Recall Through Early Termination for Approximate Nearest Neighbor Search",
+      "authors": ["Chatzakis, Manos", "Papakonstantinou, Yannis", "Palpanas, Themis"],
+      "sha256": "30b9b3297c510fde76f7adce6aa815c2bafbf58bc9c057c32938fc93a9f8e24e"
+    },
+    {
+      "file": "2507.13910v1.pdf",
+      "url": "https://arxiv.org/abs/2507.13910v1",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "PARK: Personalized academic retrieval with knowledge-graphs",
+      "authors": ["Kasela, Pranav", "Pasi, Gabriella", "Perego, Raffaele"],
+      "sha256": "e3fa99262ba89f418ec0d48e6133acadc6a755e4d5299f2323096ed7ae734b22"
+    },
+    {
+      "file": "2601.12904v1.pdf",
+      "url": "https://arxiv.org/abs/2601.12904v1",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "From Prefix Cache to Fusion RAG Cache: Accelerating LLM Inference in Retrieval-Augmented Generation",
+      "authors": [
+        "Wang, Jiahao",
+        "Xie, Weiyu",
+        "Zhang, Mingxing",
+        "Zhang, Boxing",
+        "Dong, Jianwei",
+        "Zhu, Yuening",
+        "Lin, Chen",
+        "Tang, Jinqi",
+        "Han, Yaochen",
+        "Ai, Zhiyuan",
+        "Chen, Xianglin",
+        "Wu, Yongwei",
+        "Jiang, Congfeng"
+      ],
+      "sha256": "e165836960d804b3db6dca7ccccaadd5ff0592749db845d95107a63630265514"
+    }
+  ]
+}
