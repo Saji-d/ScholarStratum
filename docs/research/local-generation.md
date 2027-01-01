@@ -33,3 +33,14 @@ The 25 cases use existing agent-authored corpus questions and source snippets. F
 The validator compares each claim against the sources the model cited. Unknown IDs, missing numbers, altered quotations and mismatched negation can remove a claim. Short lexical overlap and numeric-frame conflict checks can miss semantic differences or equivalent paraphrases. An exact extract may still be irrelevant to the question. Conflicts currently require matching statement wording around a single numeric slot, so phrasing, unit changes, and extraction artifacts can hide disagreements. A validated claim retains page provenance for inspection.
 
 Run the deterministic eval with `pnpm exec tsx --conditions=react-server eval/gen/run.ts`. It also runs in Vitest. See [generation eval instructions](../../eval/gen/README.md) for the optional local model run and metric definitions.
+
+### Local results, 2027-01-02
+
+Measured on an AMD Ryzen 5 5500U host with 7.1 GiB system RAM, Node 26.13.1 and Transformers.js 3.8.1. The local SmolLM2 360M Q4 run used the CPU backend with two intra-op threads and a 180-token output cap. About 390 MB of model and tokenizer files were loaded from disk. Model load took 23.6 seconds, whole-process peak RSS was about 1,086 MiB including PDF preparation, and median per-case latency was 15.4 seconds on this shared machine. These figures describe this local run.
+
+| Provider             |   Gold page citations | Weak or unsupported parsed claims | Abstention | Invalid output | Gold snippet matches |
+| -------------------- | --------------------: | --------------------------------: | ---------: | -------------: | -------------------: |
+| Deterministic        |                 20/20 |                              0/20 |       5/25 |           0/25 |                20/20 |
+| SmolLM2 360M Q4, CPU | No retained citations |                  No parsed claims |      25/25 |          25/25 |                 0/20 |
+
+All 20 answerable cases abstained on the CPU run because their outputs failed the JSON schema or parser. The five negative cases also abstained through that same failure path, so they provide no evidence that the model recognized insufficient evidence. This run rejects SmolLM2 360M with the tested prompt and decoding setup for default generation. It establishes CPU execution feasibility and provides no browser latency, memory or quality measurements. Ollama and the Qwen WebGPU candidate still need direct evaluation.
