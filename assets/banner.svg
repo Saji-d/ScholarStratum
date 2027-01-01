@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="ScholarStratum — Explore deeper. Research smarter.">
+  <rect width="1200" height="300" fill="#121417"/>
+  <g opacity="0.95">
+    <rect x="700" y="46" width="430" height="26" rx="13" fill="#33373c"/>
+    <rect x="760" y="80" width="370" height="26" rx="13" fill="#4a4a45"/>
+    <rect x="720" y="114" width="380" height="26" rx="13" fill="#6f6556"/>
+    <rect x="790" y="148" width="340" height="26" rx="13" fill="#8f7656"/>
+    <rect x="740" y="182" width="360" height="26" rx="13" fill="#d89a52"/>
+    <rect x="700" y="216" width="430" height="26" rx="13" fill="#ebe7de"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#ebe7de">
+    <text x="70" y="140" font-size="64" font-weight="500" letter-spacing="-1">Scholar<tspan fill="#d89a52">Stratum</tspan></text>
+    <text x="72" y="190" font-size="28" font-style="italic" fill="#b3afa6">Explore deeper. Research smarter.</text>
+  </g>
+  <text x="72" y="240" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="15" fill="#838079">open-source research intelligence · evidence-grounded · $0 infrastructure</text>
+</svg>
