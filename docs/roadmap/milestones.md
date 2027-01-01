@@ -2,8 +2,8 @@
 
 | #   | Milestone                                                                                                  | Status      |
 | --- | ---------------------------------------------------------------------------------------------------------- | ----------- |
-| 0   | Research, foundation, CI, first deployment, live discovery (OpenAlex + arXiv)                              | in progress |
-| 1   | Functional workspace: auth, collections, notes, tags, reading status, DOI lookup                           | planned     |
+| 0   | Research, foundation, CI, first deployment, live discovery (OpenAlex + arXiv)                              | done        |
+| 1   | Functional workspace: auth, collections, notes, tags, reading status, DOI lookup                           | in progress |
 | 2   | Document ingestion (open-access + uploads), embeddings, vector search, first cited RAG, evaluation corpus  | planned     |
 | 3   | Hybrid retrieval, reranking, multi-document questions, structured synthesis, published benchmarks          | planned     |
 | 4   | Citation/concept graph, graph-assisted retrieval (only if it measurably helps), bounded research workflows | planned     |

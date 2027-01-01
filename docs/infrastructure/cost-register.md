@@ -13,7 +13,8 @@
 
 ## Supabase Free
 
-- **Purpose:** Postgres, pgvector, Auth, Storage, and Edge Functions.
+- **Purpose:** Postgres (research workspace, live since Milestone 1), Auth (Google/GitHub OAuth; email provider disabled), RLS; pgvector, Storage and Edge Functions planned.
+- **Project:** `scholarstratum`, region ap-southeast-1, Free plan, created 2027-01-01.
 - **Free allowance:** Pricing lists 500 MB database per project and 1 GB Storage. Free projects may pause after low activity over 7 days. Postgres extensions include pgvector; Edge Functions have a free allowance, but exact current invocation quota was not confirmed here. The requested built-in `gte-small` embedding model availability/quota was not independently verified; treat it as conditional on current platform support.
 - **Limits / expected use:** Keep research metadata, vectors, and user files within published caps; avoid assuming a non-pausing production database.
 - **Enforcement / fallback:** Track database/storage use, cap uploads and embedding batches in app, and retain local setup/export path. Resume paused projects; use local development when unavailable.
@@ -69,7 +70,7 @@
 
 - **Purpose:** Optional hosted inference.
 - **Free allowance:** Free access and per-model rate limits may vary; exact current limits were not verified here.
-- **Limits / expected use:** Small, non-private research prompts only, subject to current provider terms.
+- **Limits / expected use:** Public metadata only; private material is never sent (ADR-0002), subject to current provider terms.
 - **Enforcement / fallback:** Per-user and global token/request budgets; stop on quota errors and fall back to local or extractive features.
 - **Monthly expenditure:** $0.
 - **Official source:** [Rate limits](https://console.groq.com/docs/rate-limits), [pricing](https://groq.com/pricing/).
@@ -78,8 +79,8 @@
 
 - **Purpose:** Optional hosted inference.
 - **Free allowance:** Model-specific free tier and rate limits; current exact limits are not verified here.
-- **Limits / expected use:** Only public or non-sensitive content unless the user explicitly opts in to sending private uploads. Google states free-tier inputs and outputs may be used to improve products; do not send private uploads there by default.
-- **Enforcement / fallback:** Budget and quota checks; require explicit opt-in for private material; fall back to local or extractive behavior.
+- **Limits / expected use:** Public scholarly metadata and abstracts only. Google states free-tier inputs and outputs may be used to improve products, so private uploads, private notes and user research queries are never sent (see [privacy policy for AI](../decisions/ADR-0002-auth-privacy.md)). There is no opt-in path in the current design.
+- **Enforcement / fallback:** Budget and quota checks; provider adapter refuses payloads tagged private; fall back to local or extractive behavior.
 - **Monthly expenditure:** $0.
 - **Official source:** [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [terms](https://ai.google.dev/gemini-api/terms).
 

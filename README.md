@@ -35,7 +35,7 @@ Research tools either find papers or answer questions, and the answers are often
 
 It runs entirely on free infrastructure. When free AI quotas run out, discovery and collections keep working and generative features pause. They are never switched to a paid provider.
 
-> **Honest scope.** ScholarStratum is at **Milestone 0**. Paper discovery is live. Library, document ingestion, RAG, graph and synthesis features are designed but **not built yet**; the [roadmap](docs/roadmap/milestones.md) shows real status.
+> **Honest scope.** ScholarStratum is in **Milestone 1**. Discovery, exact DOI/arXiv lookup, citation export, a browser-only reading list and the account-backed research library are built. Account sign-in goes live once OAuth providers are configured. Document ingestion, RAG, graph and synthesis are designed but **not built yet**; the [roadmap](docs/roadmap/milestones.md) shows real status.
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -45,20 +45,40 @@ It runs entirely on free infrastructure. When free AI quotas run out, discovery 
 <tr>
 <td width="33%" valign="top">
 
-**Unified discovery**<br/>
-One query searches OpenAlex and arXiv in parallel. Each source has a timeout and a one-hour cache, and a failing source is reported without breaking the search.
+**Progressive discovery**<br/>
+OpenAlex and arXiv stream in separately, each with its own status and timing, then merge into one deduplicated list ranked by reciprocal rank fusion.
 
 </td>
 <td width="33%" valign="top">
 
-**Deduplication + fusion**<br/>
-Records merge by DOI, arXiv ID or title fingerprint, then rank by reciprocal rank fusion, so papers both sources agree on rise.
+**Exact identifier lookup**<br/>
+Paste a DOI, DOI URL, arXiv ID or arXiv URL to get the exact record (OpenAlex, Crossref fallback), shown separately from fuzzy matches.
 
 </td>
 <td width="33%" valign="top">
 
 **Provenance on every card**<br/>
-Each card shows which sources reported it, who supplied the citation count, open-access status, and a "metadata only" tag when there is no legitimate full text.
+Sources, citation-count provider, open-access status, and a clear "PDF link (not ingested)" or "Metadata only" label. A PDF link never implies the document is indexed.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Research library**<br/>
+Collections, private notes, tags, reading status, bookmarks and library search, isolated per user by Postgres row-level security with 24 pgTAP isolation tests in CI.
+
+</td>
+<td width="33%" valign="top">
+
+**Citation export**<br/>
+Valid BibTeX and RIS for one paper or any selection. Missing fields are left out, never invented.
+
+</td>
+<td width="33%" valign="top">
+
+**Guest reading list**<br/>
+Save without an account; the list stays in your browser and can be imported into your library after signing in.
 
 </td>
 </tr>
@@ -79,7 +99,11 @@ Next.js 16 on Vercel serves the UI and route handlers. Planned data layers use S
 ```
 src/app             pages and route handlers
 src/components      UI
-src/lib/scholarly   OpenAlex + arXiv clients, identifiers, merge + RRF   (live)
+src/lib/scholarly   OpenAlex + arXiv + Crossref clients, lookup, RRF    (live)
+src/lib/library     server actions + queries for the research library   (live)
+src/lib/export      BibTeX + RIS                                        (live)
+src/lib/guest       browser-local reading list                          (live)
+supabase/           migrations, RLS, pgTAP isolation tests              (live)
 src/lib/retrieval   hybrid search, reranking                             (planned)
 src/lib/ingestion   PDF parsing, chunking, embeddings                    (planned)
 src/lib/ai          provider abstraction, prompts, budgets               (planned)

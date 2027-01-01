@@ -33,3 +33,19 @@ flowchart LR
 ## Planned layers
 
 See `docs/roadmap/milestones.md` and `docs/decisions/`.
+
+## Research workspace (live, Milestone 1)
+
+```mermaid
+erDiagram
+  papers ||--o{ saved_papers : "saved as"
+  saved_papers ||--o{ collection_papers : "filed in"
+  collections ||--o{ collection_papers : contains
+  saved_papers ||--o{ notes : has
+  saved_papers ||--o{ paper_tags : has
+  tags ||--o{ paper_tags : labels
+```
+
+`papers` is shared, read-only to clients, and written through `upsert_paper()`. Everything else is private and protected by RLS plus composite `(id, user_id)` foreign keys. Details: [ADR-0002](../decisions/ADR-0002-auth-privacy.md).
+
+Mutations are Next.js server actions (`src/lib/library/actions.ts`) that validate input with zod and re-verify the user. Reads (`src/lib/library/queries.ts`) run per request and are never cached.
