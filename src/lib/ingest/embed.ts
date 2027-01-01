@@ -22,7 +22,7 @@ function supabaseProvider(url: string, token: string): EmbeddingProvider {
           method: "POST",
           headers: { "content-type": "application/json", "x-embed-token": token },
           body: JSON.stringify({ inputs: texts.slice(i, i + EMBED_BATCH) }),
-          signal: AbortSignal.timeout(20_000),
+          signal: AbortSignal.timeout(60_000), // hosted cold start after idle can exceed 30 s
         });
         if (!res.ok) throw new EmbeddingError(`embedding service returned ${res.status}`);
         const data = (await res.json()) as { embeddings?: number[][]; dims?: number };

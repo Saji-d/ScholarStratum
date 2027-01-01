@@ -12,10 +12,10 @@ import { consumeQuota } from "./quota";
 
 /**
  * Below this cosine similarity the best passage is treated as insufficient evidence. gte-small scores
- * sit in a compressed range (unrelated text often scores ~0.7). Provisional until calibrated on the
- * evaluation set; see docs/evaluation/retrieval-m2.md.
+ * sit in a compressed range (unrelated text often scores ~0.7). Calibrated on the
+ * M2 evaluation set (100% precision, 40% recall on held-out negatives); see docs/evaluation/retrieval-m2.md.
  */
-export const INSUFFICIENT_EVIDENCE_BELOW = 0.8;
+export const INSUFFICIENT_EVIDENCE_BELOW = 0.828; // calibrated: abstention F1 on the M2 eval calibration split
 
 export type EvidencePassage = {
   id: string;

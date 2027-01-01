@@ -7,6 +7,8 @@ import { PdfError, validatePdf, type PdfErrorCode } from "@/lib/documents/valida
 import { EMBED_BATCH, LIMITS, MAX_ATTEMPTS } from "./config";
 import { EmbeddingError, embeddingProvider, toVectorLiteral } from "./embed";
 import { consumeQuota } from "./quota";
+import { normalizeArxivId, normalizeDoi } from "@/lib/scholarly/identifiers";
+import { lookupIdentifier } from "@/lib/scholarly/lookup";
 
 /**
  * Document ingestion as a bounded, resumable workflow:
@@ -27,6 +29,24 @@ function cleanFilename(name: string): string {
     .slice(0, 200)
     .trim();
   return safe || "document.pdf";
+}
+
+/**
+ * When the PDF has no title metadata, resolve an arXiv id or DOI from the filename or first page
+ * against the scholarly sources. Only an exact identifier match is used; otherwise null.
+ */
+async function resolvedTitle(filename: string, firstPage: string): Promise<string | null> {
+  const arxiv = normalizeArxivId(filename) ?? firstPage.match(/arXiv:\s*(\d{4}\.\d{4,5})(v\d+)?/i)?.[1]?.toLowerCase();
+  const doi = normalizeDoi(firstPage.slice(0, 4000));
+  for (const id of [arxiv && `arXiv:${arxiv}`, doi].filter(Boolean) as string[]) {
+    try {
+      const r = await lookupIdentifier(id);
+      if (r.paper?.title) return r.paper.title.slice(0, 500);
+    } catch {
+      // metadata lookup is best-effort
+    }
+  }
+  return null;
 }
 
 function titleFrom(filename: string, info: { title?: string }): string {
@@ -193,7 +213,11 @@ async function extract(admin: Admin, documentId: string, userId: string, jobId: 
       status: "embedding",
       page_count: extracted.pageCount,
       passage_count: passages.length,
-      title: titleFrom(doc.filename as string, extracted.info),
+      title:
+        (extracted.info.title?.trim().length ?? 0) >= 4
+          ? titleFrom(doc.filename as string, extracted.info)
+          : ((await resolvedTitle(doc.filename as string, extracted.pages[0]?.text ?? "")) ??
+            titleFrom(doc.filename as string, extracted.info)),
     })
     .eq("id", documentId);
   await admin.from("ingestion_jobs").update({ phase: "embedding" }).eq("id", jobId);
