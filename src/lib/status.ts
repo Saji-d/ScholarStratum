@@ -30,7 +30,7 @@ export function getServiceStatus(): ServiceStatus[] {
       id: "supabase",
       name: "Supabase",
       role: "Postgres, pgvector, auth, storage",
-      configured: has("NEXT_PUBLIC_SUPABASE_URL") && has("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+      configured: has("NEXT_PUBLIC_SUPABASE_URL") && has("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"),
       note: "Free plan",
     },
     {
