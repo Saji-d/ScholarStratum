@@ -31,16 +31,29 @@ jobs:
       - run: pnpm build
 
   database:
-    name: database (RLS isolation tests)
+    name: database (RLS isolation + ingestion integration)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - run: supabase db start
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Throwaway local stack (auth, API, storage); never a hosted project.
+      - run: supabase start -x studio,imgproxy,logflare,vector,realtime,supavisor,mailpit,postgres-meta,edge-runtime
       - run: supabase test db
+      - name: Ingestion integration tests (local stack, fixture embeddings)
+        run: |
+          eval "$(supabase status -o env | sed 's/^/export /')"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$PUBLISHABLE_KEY"
+          export SUPABASE_SECRET_KEY="$SECRET_KEY" SS_LOCAL_SUPABASE=1 SS_FIXTURES=1
+          pnpm test:int
 
   secrets:
     runs-on: ubuntu-latest
