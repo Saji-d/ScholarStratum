@@ -3,8 +3,8 @@
 // Text is processed inside Supabase; it is never sent to a third-party inference provider.
 
 const MODEL = "gte-small";
-// Measured: ~190 ms CPU per ~350-token passage; 8 per request exceeded the 2 s CPU limit.
-const MAX_INPUTS = 4;
+// Measured hosted: ~285 ms per ~350-token passage (512-token passages cost more); 2 s CPU limit per request.
+const MAX_INPUTS = 2; // 3 x 512-token inputs measured 1.86 s; 2 keeps a safe margin.
 const MAX_CHARS = 4000;
 
 // deno-lint-ignore no-explicit-any
