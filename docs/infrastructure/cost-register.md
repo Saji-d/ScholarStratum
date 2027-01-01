@@ -7,6 +7,7 @@
 - **Purpose:** Host the Next.js application and deploy from Git.
 - **Free allowance:** Hobby is $0; documented limits include 100 GB fast data transfer and 1,000,000 CDN requests in the current plan documentation.
 - **Limits / expected use:** Function, build, bandwidth, and other caps apply; expected low-traffic demo and development deployment.
+- **Plan check (2027-01-01):** the account is on Hobby, which has no paid overages.
 - **Enforcement / fallback:** Monitor usage; Hobby projects are paused on included usage overages. Keep local development available and avoid paid team upgrades.
 - **Monthly expenditure:** $0.
 - **Official source:** [Hobby plan](https://vercel.com/docs/plans/hobby), [account plans](https://vercel.com/docs/plans).
@@ -18,7 +19,26 @@
 - **Free allowance:** Pricing lists 500 MB database per project and 1 GB Storage. Free projects may pause after low activity over 7 days. Postgres extensions include pgvector; Edge Functions have a free allowance, but exact current invocation quota was not confirmed here. The requested built-in `gte-small` embedding model availability/quota was not independently verified; treat it as conditional on current platform support.
 - **Limits / expected use:** Keep research metadata, vectors, and user files within published caps; avoid assuming a non-pausing production database.
 - **Enforcement / fallback:** Track database/storage use, cap uploads and embedding batches in app, and retain local setup/export path. Resume paused projects; use local development when unavailable.
-- **Measured use (M2):** ~50 Edge Function invocations per typical 20-page paper (2 passages per request, ~285 ms CPU each). App budgets cap embeddings at 2,000 passages per user per day and 40,000 globally per day, far below the 500,000 monthly invocation allowance. Storage is capped at 20 documents × 4 MB per user.
+- **Plan check (2027-01-01):** the organisation is on the Free plan, which has no paid overages. Exceeding a quota starts a grace period and then restricts the service; it never creates a charge. The three other projects in the organisation are paused, so they use none of the shared quota.
+- **Free allowances (per organisation unless noted):** 500,000 Edge Function invocations/month, counted whatever the response status (including 401s); 500 MB database per project; 1 GB storage; 5 GB egress.
+- **App budgets (enforced atomically in Postgres before each call, never refunded, so failures and retries count):**
+
+  | Budget                                     |   Limit | Why                                |
+  | ------------------------------------------ | ------: | ---------------------------------- |
+  | Ingestion invocations per day (global)     |   5,000 | 10,000 passages; about 200 papers  |
+  | Ingestion invocations per 30 days (global) | 120,000 |                                    |
+  | Search invocations per day (global)        |   1,500 | one per semantic query             |
+  | Search invocations per 30 days (global)    |  36,000 |                                    |
+  | Embedded passages per user per day         |   2,000 |                                    |
+  | Database size before uploads stop          |  350 MB | 70% of 500 MB                      |
+  | Stored PDFs before uploads stop            |  600 MB | 60% of 1 GB                        |
+  | Passages (global)                          |  40,000 | ~6.7 KB each with indexes, ~270 MB |
+
+  Daily caps bound any billing cycle to 31 × 6,500 = **201,500 invocations (40% of the allowance)**, even when the 30-day windows don't line up with the billing cycle. The remaining 60% is headroom.
+
+- **Graceful degradation:** indexing pauses with an explanation when a budget is spent, and resumes later. Semantic search falls back to keyword search (no invocation) when its budget is spent or the embedding service fails. Uploads stop with a capacity message before the database or storage nears its limit.
+- **Remaining risk, stated honestly:** the Edge Function URL can be derived (project URL plus a public function name), and rejected requests still count as invocations. A sustained flood from outside the app could use up the organisation's monthly invocations. On the Free plan the result is a temporary restriction of Edge Functions, **not a charge**. Keyword search, the library and discovery keep working. The free plan offers no firewall for this; it is watched through the Supabase usage page.
+- **Measured use (M2):** ~50 invocations per typical 20-page paper (2 passages per request, ~285 ms CPU each).
 - **Monthly expenditure:** $0.
 - **Official source:** [Pricing](https://supabase.com/pricing), [free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing), [pgvector](https://supabase.com/docs/guides/database/extensions/pgvector), [Edge Functions](https://supabase.com/docs/guides/functions).
 
