@@ -35,7 +35,7 @@ Research tools either find papers or answer questions, and the answers are often
 
 It runs entirely on free infrastructure. When free AI quotas run out, discovery and collections keep working and generative features pause. They are never switched to a paid provider.
 
-> **Honest scope.** ScholarStratum is in **Milestone 1**. Discovery, exact DOI/arXiv lookup, citation export, a browser-only reading list and the account-backed research library are built. Account sign-in goes live once OAuth providers are configured. Document ingestion, RAG, graph and synthesis are designed but **not built yet**; the [roadmap](docs/roadmap/milestones.md) shows real status.
+> **Honest scope.** Public today: discovery, exact DOI/arXiv lookup, citation export and a browser-only reading list. **Built and tested, opening after live sign-in is verified:** the account-backed research library and private PDF evidence search (ingestion, gte-small embeddings, vector and keyword retrieval with page citations). Generated answers (RAG), hybrid retrieval and graph features are **not built yet**. The [roadmap](docs/roadmap/milestones.md) shows real status.
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -82,9 +82,40 @@ Save without an account; the list stays in your browser and can be imported into
 
 </td>
 </tr>
+<tr>
+<td width="33%" valign="top">
+
+**Private PDF ingestion** <sub>opening soon</sub><br/>
+Content-validated uploads, private storage, page-aware extraction and section-aware passages. Scanned PDFs are detected and explained, not guessed at.
+
+</td>
+<td width="33%" valign="top">
+
+**Evidence search** <sub>opening soon</sub><br/>
+Semantic (gte-small, run inside our own Supabase project) and keyword retrieval over your own PDFs, with page and section citations. Returns source passages, never generated text.
+
+</td>
+<td width="33%" valign="top">
+
+**Measured, not assumed**<br/>
+Reproducible retrieval benchmark, 53 database isolation tests, local-stack integration tests and browser tests run in CI on every push.
+
+</td>
+</tr>
 </table>
 
 <img src="assets/divider.svg" width="100%" alt="">
+
+## ◈ Evidence retrieval results
+
+Measured on five CC BY 4.0 papers (377 passages) with 35 answerable and 10 unanswerable questions. Full method, commands and limitations: [docs/evaluation/retrieval-m2.md](docs/evaluation/retrieval-m2.md).
+
+| Method                       | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
+| ---------------------------- | -------: | -------: | --------: | -----: |
+| Dense (gte-small, pgvector)  |    28.6% |    54.3% |     62.9% |  0.408 |
+| Keyword (Postgres full text) |    11.4% |    42.9% |     62.9% |  0.268 |
+
+Questions were written by an agent that had read the passages, so treat these as a small, biased first benchmark rather than a general claim.
 
 ## ◈ Preview
 

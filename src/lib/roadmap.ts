@@ -22,19 +22,19 @@ export const LAYERS: Layer[] = [
     id: "library",
     name: "Library",
     summary: "Collections, notes, tags and reading status in a private workspace.",
-    status: "planned",
+    status: "building",
   },
   {
     id: "documents",
     name: "Documents",
     summary: "Open-access and uploaded PDFs parsed into section- and page-aware passages.",
-    status: "planned",
+    status: "building",
   },
   {
     id: "retrieval",
     name: "Retrieval",
     summary: "Hybrid keyword + vector search with reranking, benchmarked in the open.",
-    status: "planned",
+    status: "building",
   },
   {
     id: "synthesis",

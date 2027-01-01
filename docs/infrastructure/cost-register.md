@@ -13,11 +13,12 @@
 
 ## Supabase Free
 
-- **Purpose:** Postgres (research workspace, live since Milestone 1), Auth (Google/GitHub OAuth; email provider disabled), RLS; pgvector, Storage and Edge Functions planned.
+- **Purpose:** Postgres (research workspace since M1; documents, passages and pgvector since M2), Auth (Google/GitHub OAuth; email provider disabled in production), RLS, private Storage bucket `documents` (4 MB per file), Edge Function `embed` (built-in gte-small).
 - **Project:** `scholarstratum`, region ap-southeast-1, Free plan, created 2027-01-01.
 - **Free allowance:** Pricing lists 500 MB database per project and 1 GB Storage. Free projects may pause after low activity over 7 days. Postgres extensions include pgvector; Edge Functions have a free allowance, but exact current invocation quota was not confirmed here. The requested built-in `gte-small` embedding model availability/quota was not independently verified; treat it as conditional on current platform support.
 - **Limits / expected use:** Keep research metadata, vectors, and user files within published caps; avoid assuming a non-pausing production database.
 - **Enforcement / fallback:** Track database/storage use, cap uploads and embedding batches in app, and retain local setup/export path. Resume paused projects; use local development when unavailable.
+- **Measured use (M2):** ~50 Edge Function invocations per typical 20-page paper (2 passages per request, ~285 ms CPU each). App budgets cap embeddings at 2,000 passages per user per day and 40,000 globally per day, far below the 500,000 monthly invocation allowance. Storage is capped at 20 documents × 4 MB per user.
 - **Monthly expenditure:** $0.
 - **Official source:** [Pricing](https://supabase.com/pricing), [free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing), [pgvector](https://supabase.com/docs/guides/database/extensions/pgvector), [Edge Functions](https://supabase.com/docs/guides/functions).
 
