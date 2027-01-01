@@ -1,0 +1,102 @@
+# Infrastructure cost register
+
+**Verified: 2027-01-01.** Planned application usage is $0/month, assuming free allowances are respected and no paid upgrades or overages are enabled. Limits can change; enforce budgets in the application and provider dashboards. Where a dynamic figure could not be verified against an official page, it is marked unverified.
+
+## Vercel Hobby
+
+- **Purpose:** Host the Next.js application and deploy from Git.
+- **Free allowance:** Hobby is $0; documented limits include 100 GB fast data transfer and 1,000,000 CDN requests in the current plan documentation.
+- **Limits / expected use:** Function, build, bandwidth, and other caps apply; expected low-traffic demo and development deployment.
+- **Enforcement / fallback:** Monitor usage; Hobby projects are paused on included usage overages. Keep local development available and avoid paid team upgrades.
+- **Monthly expenditure:** $0.
+- **Official source:** [Hobby plan](https://vercel.com/docs/plans/hobby), [account plans](https://vercel.com/docs/plans).
+
+## Supabase Free
+
+- **Purpose:** Postgres, pgvector, Auth, Storage, and Edge Functions.
+- **Free allowance:** Pricing lists 500 MB database per project and 1 GB Storage. Free projects may pause after low activity over 7 days. Postgres extensions include pgvector; Edge Functions have a free allowance, but exact current invocation quota was not confirmed here. The requested built-in `gte-small` embedding model availability/quota was not independently verified; treat it as conditional on current platform support.
+- **Limits / expected use:** Keep research metadata, vectors, and user files within published caps; avoid assuming a non-pausing production database.
+- **Enforcement / fallback:** Track database/storage use, cap uploads and embedding batches in app, and retain local setup/export path. Resume paused projects; use local development when unavailable.
+- **Monthly expenditure:** $0.
+- **Official source:** [Pricing](https://supabase.com/pricing), [free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing), [pgvector](https://supabase.com/docs/guides/database/extensions/pgvector), [Edge Functions](https://supabase.com/docs/guides/functions).
+
+## GitHub and GitHub Actions (public repository)
+
+- **Purpose:** Source hosting, issues, and CI.
+- **Free allowance:** Public repositories can use standard GitHub-hosted runners without consuming the private-repository minutes allowance; artifact/storage limits still apply. Exact current public-repository limits were not independently confirmed.
+- **Limits / expected use:** CI runs lint, typecheck, tests, and build on pull requests and main.
+- **Enforcement / fallback:** Keep workflows lean; cache dependencies; rerun locally with pnpm if CI is unavailable.
+- **Monthly expenditure:** $0.
+- **Official source:** [GitHub Actions billing](https://docs.github.com/en/billing/managing-billing-for-your-products/about-billing-for-github-actions).
+
+## OpenAlex
+
+- **Purpose:** Open scholarly metadata, work search, and citation graph.
+- **Free allowance:** Observed in the API's own response notice on 2027-01-01: keyless requests share one $0.10/day budget per IP address; a free key gets its own $1/day budget. Budgets reset at UTC midnight.
+- **Limits / expected use:** Low-volume lookup and batched metadata requests; follow API rate and usage terms.
+- **Enforcement / fallback:** Responses cached for one hour per query (`use cache`); HTTP 429 is reported in the UI and arXiv results are still shown.
+- **Monthly expenditure:** $0.
+- **Official source:** [API documentation](https://docs.openalex.org/how-to-use-the-api), [API pricing](https://openalex.org/pricing).
+
+## arXiv API
+
+- **Purpose:** Search and retrieve arXiv metadata and abstracts.
+- **Free allowance:** Public API; no numeric free quota confirmed in current official documentation.
+- **Limits / expected use:** Small, paced searches; avoid bulk polling.
+- **Enforcement / fallback:** Rate-limit requests and cache; use Crossref/OpenAlex metadata if temporarily unavailable.
+- **Monthly expenditure:** $0.
+- **Official source:** [arXiv API user manual](https://info.arxiv.org/help/api/user-manual.html).
+
+## Crossref REST API
+
+- **Purpose:** DOI and publication metadata lookup.
+- **Free allowance:** Public REST API; service pools and rate limits depend on request identification and current policy. No fixed numeric quota is asserted here.
+- **Limits / expected use:** Identified, polite requests at low volume.
+- **Enforcement / fallback:** Send contact identification where appropriate, throttle, cache, and fall back to OpenAlex/arXiv.
+- **Monthly expenditure:** $0.
+- **Official source:** [REST API documentation](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [polite pool](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/).
+
+## Semantic Scholar API (optional)
+
+- **Purpose:** Optional paper metadata and citation lookups.
+- **Free allowance:** API access is subject to key-specific rate limits; exact current quota is not verified here.
+- **Limits / expected use:** Optional enrichment at low volume only.
+- **Enforcement / fallback:** Disable or defer enrichment on 429/5xx; use OpenAlex, Crossref, and arXiv.
+- **Monthly expenditure:** $0.
+- **Official source:** [API overview](https://www.semanticscholar.org/product/api), [API documentation](https://api.semanticscholar.org/api-docs/).
+
+## Groq free tier
+
+- **Purpose:** Optional hosted inference.
+- **Free allowance:** Free access and per-model rate limits may vary; exact current limits were not verified here.
+- **Limits / expected use:** Small, non-private research prompts only, subject to current provider terms.
+- **Enforcement / fallback:** Per-user and global token/request budgets; stop on quota errors and fall back to local or extractive features.
+- **Monthly expenditure:** $0.
+- **Official source:** [Rate limits](https://console.groq.com/docs/rate-limits), [pricing](https://groq.com/pricing/).
+
+## Google Gemini API free tier
+
+- **Purpose:** Optional hosted inference.
+- **Free allowance:** Model-specific free tier and rate limits; current exact limits are not verified here.
+- **Limits / expected use:** Only public or non-sensitive content unless the user explicitly opts in to sending private uploads. Google states free-tier inputs and outputs may be used to improve products; do not send private uploads there by default.
+- **Enforcement / fallback:** Budget and quota checks; require explicit opt-in for private material; fall back to local or extractive behavior.
+- **Monthly expenditure:** $0.
+- **Official source:** [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [terms](https://ai.google.dev/gemini-api/terms).
+
+## OpenRouter free models
+
+- **Purpose:** Optional model routing and free-model access.
+- **Free allowance:** Model availability, request limits, and terms vary; no stable numeric allowance verified here.
+- **Limits / expected use:** Experimental, low-volume public-content use only.
+- **Enforcement / fallback:** Model allowlist, request/token budgets, and provider error handling; fall back to local/extractive features.
+- **Monthly expenditure:** $0.
+- **Official source:** [Free models](https://openrouter.ai/models?pricing=free), [FAQ and limits](https://openrouter.ai/docs/faq).
+
+## Transformers.js local models
+
+- **Purpose:** Optional in-browser/local embeddings or inference without hosted API charges.
+- **Free allowance:** Open-source software; no hosted quota. Runtime depends on user device, browser, model size, and download bandwidth.
+- **Limits / expected use:** Optional small models; first download may require network and local storage.
+- **Enforcement / fallback:** Feature-detect runtime and memory; allow disablement and retain non-model search.
+- **Monthly expenditure:** $0.
+- **Official source:** [Transformers.js documentation](https://huggingface.co/docs/transformers.js/index).
