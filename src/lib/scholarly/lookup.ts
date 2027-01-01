@@ -154,3 +154,18 @@ export async function lookupIdentifier(input: string): Promise<LookupResult> {
     return { kind, id, paper: null, source: null, error: `arXiv: ${(error as Error).message}` };
   }
 }
+
+/** Exact OpenAlex work by its id (e.g. W4387156782). Used to verify metadata before it is stored. */
+export async function lookupOpenAlexWork(id: string): Promise<Paper | null> {
+  if (!/^W\d{4,12}$/.test(id)) return null;
+  const params = new URLSearchParams();
+  if (process.env.OPENALEX_API_KEY) params.set("api_key", process.env.OPENALEX_API_KEY);
+  try {
+    const paper = mapOpenAlexWork(
+      await fetchLookupJson(`https://api.openalex.org/works/${id}${params.size ? `?${params}` : ""}`),
+    );
+    return paper && paper.openalexId === id ? paper : null;
+  } catch {
+    return null;
+  }
+}

@@ -4,16 +4,17 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/supabase/server";
 import type { Paper } from "@/lib/scholarly/types";
-import { paperInputSchema, paperToRow } from "./mapping";
+import { clientIdentifiers, ensureTrustedPaper } from "./trusted-paper";
 
 /**
  * Library mutations. Every action re-verifies the user server-side; RLS enforces ownership again
  * in the database, so a forged id only ever reaches the caller's own rows (or nothing).
  */
 export type ActionResult<T = null> =
-  { ok: true; data: T } | { ok: false; error: "auth" | "invalid" | "conflict" | "server" };
+  { ok: true; data: T } | { ok: false; error: "auth" | "invalid" | "conflict" | "server" | "unverified" };
 
 const uuid = z.string().uuid();
+const MAX_IMPORT_FETCHES = 40;
 const name = z.string().trim().min(1).max(120);
 const status = z.enum(["to_read", "reading", "read"]);
 
@@ -34,11 +35,11 @@ function done<T>(data: T): ActionResult<T> {
 export async function savePaper(paper: Paper): Promise<ActionResult<{ savedId: string }>> {
   const s = await authed();
   if (!s) return { ok: false, error: "auth" };
-  const parsed = paperInputSchema.safeParse(paper);
-  if (!parsed.success) return { ok: false, error: "invalid" };
-
-  const { data: paperId, error: e1 } = await s.supabase.rpc("upsert_paper", { p: paperToRow(parsed.data) });
-  if (e1 || !paperId) return fail(e1?.code);
+  const ids = paper && typeof paper === "object" ? clientIdentifiers(paper) : null;
+  if (!ids) return { ok: false, error: "invalid" };
+  const trusted = await ensureTrustedPaper(s.supabase, ids);
+  if ("error" in trusted) return { ok: false, error: trusted.error };
+  const paperId = trusted.paperId;
   const { data, error } = await s.supabase
     .from("saved_papers")
     .upsert({ paper_id: paperId, user_id: s.user.id }, { onConflict: "user_id,paper_id", ignoreDuplicates: false })
@@ -166,17 +167,21 @@ export async function importGuestPapers(papers: Paper[]): Promise<ActionResult<{
   if (!Array.isArray(papers) || papers.length > 200) return { ok: false, error: "invalid" };
   let imported = 0;
   let skipped = 0;
+  let fetches = 0;
   for (const p of papers) {
-    const parsed = paperInputSchema.safeParse(p);
-    if (!parsed.success) {
+    const ids = p && typeof p === "object" ? clientIdentifiers(p) : null;
+    if (!ids) {
       skipped++;
       continue;
     }
-    const { data: paperId, error: e1 } = await s.supabase.rpc("upsert_paper", { p: paperToRow(parsed.data) });
-    if (e1 || !paperId) {
+    // Bound external metadata lookups per import to respect scholarly API quotas.
+    const trusted = await ensureTrustedPaper(s.supabase, ids, { allowFetch: fetches < MAX_IMPORT_FETCHES });
+    if (trusted.fetched) fetches++;
+    if ("error" in trusted) {
       skipped++;
       continue;
     }
+    const paperId = trusted.paperId;
     const { data, error } = await s.supabase
       .from("saved_papers")
       .upsert({ paper_id: paperId, user_id: s.user.id }, { onConflict: "user_id,paper_id", ignoreDuplicates: true })

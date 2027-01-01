@@ -49,7 +49,7 @@ function AccountSave({ paper, savedId }: { paper: Paper; savedId?: string }) {
   }
   const [saved, setSaved] = useOptimistic(Boolean(id));
   const [pending, startTransition] = useTransition();
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<boolean | "unverified">(false);
   return (
     <div className="space-y-1">
       <Button
@@ -67,7 +67,7 @@ function AccountSave({ paper, savedId }: { paper: Paper; savedId?: string }) {
               } else {
                 const result = await savePaper(paper);
                 if (result.ok) setId(result.data.savedId);
-                else setError(true);
+                else setError(result.error === "unverified" ? "unverified" : true);
               }
             } catch {
               setError(true);
@@ -77,7 +77,13 @@ function AccountSave({ paper, savedId }: { paper: Paper; savedId?: string }) {
       >
         {saved ? "Saved" : "Save"}
       </Button>
-      {error && <InlineStatus error>Couldn’t update your library. Try again.</InlineStatus>}
+      {error && (
+        <InlineStatus error>
+          {error === "unverified"
+            ? "Couldn’t verify this record with a scholarly source, so it wasn’t saved."
+            : "Couldn’t update your library. Try again."}
+        </InlineStatus>
+      )}
     </div>
   );
 }

@@ -30,6 +30,7 @@ const ERROR_TEXT = {
   invalid: "That input is not valid.",
   conflict: "That name is already in use.",
   server: "Something went wrong. Please try again.",
+  unverified: "We couldn’t verify this paper with OpenAlex, arXiv or Crossref, so it wasn’t saved.",
 };
 
 function useAction() {
