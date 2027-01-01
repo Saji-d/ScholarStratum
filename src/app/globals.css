@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+  ScholarStratum design tokens.
+  Identity: sedimentary strata — layered paper, ink and mineral tones.
+  Light = archival paper; dark = shale at night. No gradients-as-decoration.
+*/
+
+:root {
+  --paper: #f5f2ea;
+  --paper-raised: #fbf9f4;
+  --paper-sunken: #ece7db;
+  --ink: #1a1d21;
+  --ink-soft: #4a4f57;
+  --ink-faint: #7b8088;
+  --rule: #d9d2c2;
+  --ochre: #a8641f; /* primary accent: sediment */
+  --ochre-ink: #7a4512;
+  --slate: #2c5a60; /* secondary: mineral teal */
+  --clay: #9a4535; /* warnings / conflict */
+  --moss: #4d6b3c; /* supported evidence */
+  --focus: #2c5a60;
+  --stratum-1: #e6dcc6;
+  --stratum-2: #d7c6a3;
+  --stratum-3: #c0a57a;
+  --stratum-4: #8f7656;
+  --stratum-5: #4d4538;
+}
+
+:root[data-theme="dark"] {
+  --paper: #121417;
+  --paper-raised: #181b1f;
+  --paper-sunken: #0d0f11;
+  --ink: #ebe7de;
+  --ink-soft: #b3afa6;
+  --ink-faint: #838079;
+  --rule: #2a2e33;
+  --ochre: #d89a52;
+  --ochre-ink: #f0c28b;
+  --slate: #7fb3b8;
+  --clay: #d98472;
+  --moss: #9cbf85;
+  --focus: #7fb3b8;
+  --stratum-1: #1d2024;
+  --stratum-2: #262a2f;
+  --stratum-3: #33373c;
+  --stratum-4: #4a4a45;
+  --stratum-5: #6f6556;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-ochre: var(--ochre);
+  --color-ochre-ink: var(--ochre-ink);
+  --color-slate: var(--slate);
+  --color-clay: var(--clay);
+  --color-moss: var(--moss);
+  --font-serif: var(--font-newsreader);
+  --font-sans: var(--font-public-sans);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ochre) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-settle {
+  animation: settle 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
