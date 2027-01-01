@@ -39,8 +39,8 @@ function WorkspaceSkeleton() {
 
 export default function DocumentsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="mb-5 font-serif text-4xl tracking-tight sm:text-5xl">Documents</h1>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="mb-6 font-serif text-4xl tracking-tight sm:text-5xl">Documents</h1>
       {documentsEnabled() ? (
         <Suspense fallback={<WorkspaceSkeleton />}>
           <PrivateWorkspace />

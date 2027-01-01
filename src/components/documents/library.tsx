@@ -6,6 +6,7 @@ import { Button, Chip, InlineStatus } from "@/components/ui/controls";
 import { cancelProcessing, processDocument, removeDocument, retryProcessing } from "@/lib/ingest/actions";
 import { LIMITS } from "@/lib/ingest/config";
 import type { DocumentSummary } from "@/lib/ingest/queries";
+import { documentTitle } from "./title";
 
 const uploadErrors: Record<string, string> = {
   not_pdf: "Choose a PDF file.",
@@ -26,7 +27,7 @@ const uploadErrors: Record<string, string> = {
 const statusLabels = {
   uploaded: "Queued",
   extracting: "Extracting text",
-  embedding: "Indexing",
+  embedding: "Embedding passages",
   ready: "Ready",
   failed: "Failed",
   unsupported: "Unsupported",
@@ -36,7 +37,7 @@ function isProcessing(status: DocumentSummary["status"]) {
   return status === "uploaded" || status === "extracting" || status === "embedding";
 }
 
-type Row = DocumentSummary & { paused?: string };
+type Row = DocumentSummary & { paused?: string; budgetPaused?: boolean };
 
 export function DocumentLibrary({
   documents,
@@ -90,6 +91,7 @@ export function DocumentLibrary({
         if (step.quota) {
           onChange({
             ...updated,
+            budgetPaused: true,
             paused: "Indexing is paused because a daily indexing limit was reached. Resume later.",
           });
           return;
@@ -153,7 +155,7 @@ export function DocumentLibrary({
       setNotice({
         text: result.duplicate
           ? "This PDF is already in your library. Its entry is selected."
-          : "PDF uploaded and queued for processing.",
+          : "PDF added to your library.",
       });
     } catch {
       setNotice({ text: "Couldn’t complete the upload. Try again.", error: true });
@@ -165,7 +167,7 @@ export function DocumentLibrary({
 
   async function mutate(doc: Row, action: "retry" | "cancel" | "delete") {
     if (activeMutation.current) return;
-    if (action === "delete" && !window.confirm(`Delete “${doc.title}” and its indexed passages?`)) return;
+    if (action === "delete" && !window.confirm(`Delete “${documentTitle(doc)}” and its indexed passages?`)) return;
     activeMutation.current = doc.id;
     setMutating(doc.id);
     setNotice(undefined);
@@ -254,6 +256,7 @@ export function DocumentLibrary({
             const processing = isProcessing(doc.status);
             const failed = doc.status === "failed" || doc.status === "unsupported";
             const chosen = selected === doc.id;
+            const title = documentTitle(doc);
             return (
               <li key={doc.id} className={`space-y-2 px-2 py-3 ${chosen ? "bg-ochre/10" : ""}`}>
                 <h3 className="font-serif text-lg leading-tight [overflow-wrap:anywhere]">
@@ -263,15 +266,15 @@ export function DocumentLibrary({
                       className="text-left underline-offset-3 hover:underline"
                       onClick={(event) => onOpen(doc, event.currentTarget)}
                     >
-                      {doc.title}
+                      {title}
                     </button>
                   ) : (
-                    doc.title
+                    title
                   )}
                 </h3>
                 <div className="flex flex-wrap items-center gap-2 text-xs" aria-live="polite">
                   <Chip tone={doc.status === "ready" ? "good" : failed || doc.paused ? "warn" : "neutral"}>
-                    {statusLabels[doc.status]}
+                    {doc.budgetPaused ? "Paused by budget" : doc.paused ? "Paused" : statusLabels[doc.status]}
                   </Chip>
                   {doc.pageCount !== null && (
                     <span className="text-ink-faint">
@@ -279,10 +282,10 @@ export function DocumentLibrary({
                     </span>
                   )}
                   {chosen && <span className="text-ochre-ink">Selected</span>}
-                  {processing && (
+                  {doc.status === "embedding" && !doc.paused && (
                     <div className="w-full space-y-1">
                       <progress
-                        aria-label={`Indexed passages for ${doc.title}`}
+                        aria-label={`Indexed passages for ${title}`}
                         className="document-progress block h-1.5 w-full overflow-hidden rounded-full"
                         max={doc.passageCount || 1}
                         value={doc.passageCount ? doc.embeddedCount : undefined}
@@ -306,14 +309,17 @@ export function DocumentLibrary({
                 )}
                 <div className="flex flex-wrap gap-2">
                   {doc.paused && (
-                    <Button disabled={Boolean(mutating)} onClick={() => onChange({ ...doc, paused: undefined })}>
+                    <Button
+                      disabled={Boolean(mutating)}
+                      onClick={() => onChange({ ...doc, paused: undefined, budgetPaused: undefined })}
+                    >
                       Resume
                     </Button>
                   )}
                   {failed && (
                     <Button
                       disabled={Boolean(mutating)}
-                      aria-label={`Retry ${doc.title}`}
+                      aria-label={`Retry ${title}`}
                       onClick={() => void mutate(doc, "retry")}
                     >
                       Retry
@@ -322,7 +328,7 @@ export function DocumentLibrary({
                   {processing && (
                     <Button
                       disabled={Boolean(mutating)}
-                      aria-label={`Cancel processing ${doc.title}`}
+                      aria-label={`Cancel processing ${title}`}
                       onClick={() => void mutate(doc, "cancel")}
                     >
                       Cancel
@@ -331,7 +337,7 @@ export function DocumentLibrary({
                   {!processing && (
                     <Button
                       disabled={Boolean(mutating)}
-                      aria-label={`Delete ${doc.title}`}
+                      aria-label={`Delete ${title}`}
                       onClick={() => void mutate(doc, "delete")}
                     >
                       Delete

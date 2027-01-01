@@ -19,7 +19,6 @@ export function pageCitation({
 
 function SourcePage({ source, page, onCount }: { source: Source; page: number; onCount: (count: number) => void }) {
   const [data, setData] = useState<Awaited<ReturnType<typeof inspectDocument>> | undefined>();
-  const match = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -38,10 +37,6 @@ function SourcePage({ source, page, onCount }: { source: Source; page: number; o
     };
   }, [source.id, page, onCount]);
 
-  useEffect(() => {
-    match.current?.scrollIntoView({ block: "nearest" });
-  }, [data]);
-
   if (data === undefined)
     return (
       <div role="status">
@@ -51,28 +46,54 @@ function SourcePage({ source, page, onCount }: { source: Source; page: number; o
     );
   if (!data)
     return <InlineStatus error>Couldn’t open this page. The document may no longer be available.</InlineStatus>;
-  if (!data.passages.length) return <InlineStatus>No text passages on this page.</InlineStatus>;
+  const pageUrl = data.pdfUrl ? `${data.pdfUrl}#page=${page + 1}` : null;
 
   return (
-    <ol className="space-y-3">
-      {data.passages.map((passage) => {
-        const selected = passage.id === source.match;
-        return (
-          <li
-            key={passage.id}
-            ref={selected ? match : undefined}
-            className={`rounded-lg border p-3 ${selected ? "border-ochre bg-ochre/10" : "border-rule"}`}
+    <>
+      {pageUrl ? (
+        <div className="space-y-2">
+          <a
+            className="text-ochre-ink inline-block py-1 text-sm font-semibold underline underline-offset-4"
+            href={pageUrl}
+            target="_blank"
+            rel="noreferrer"
           >
-            <p className="text-ink-soft font-mono text-xs [overflow-wrap:anywhere]">
-              {selected && <strong className="text-ochre-ink">Matched passage · </strong>}
-              {pageCitation(passage)}
-              {passage.section && ` · ${passage.section}`}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">{passage.body}</p>
-          </li>
-        );
-      })}
-    </ol>
+            Open PDF page {page + 1} in a new tab
+          </a>
+          {navigator.pdfViewerEnabled && (
+            <iframe
+              title={`${source.title} — PDF page ${page + 1}`}
+              src={pageUrl}
+              referrerPolicy="no-referrer"
+              className="border-rule bg-paper-sunken h-[min(55dvh,40rem)] w-full rounded-lg border"
+            />
+          )}
+        </div>
+      ) : (
+        <InlineStatus error>The original PDF couldn’t be opened. Reopen the reader to try again.</InlineStatus>
+      )}
+      {data.passages.length === 0 && <InlineStatus>No text passages on this page.</InlineStatus>}
+      <ol aria-label="Extracted passages" className="space-y-3">
+        {data.passages.map((passage) => {
+          const selected = passage.id === source.match;
+          return (
+            <li
+              key={passage.id}
+              className={`rounded-lg border p-3 ${selected ? "border-ochre bg-ochre/10" : "border-rule"}`}
+            >
+              <p className="text-ink-soft font-mono text-xs [overflow-wrap:anywhere]">
+                {selected && <strong className="text-ochre-ink">Matched passage · </strong>}
+                {pageCitation(passage)}
+                {passage.section && ` · ${passage.section}`}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
+                {passage.body}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+    </>
   );
 }
 
@@ -96,7 +117,6 @@ export function PassageReader({ source, wide, onClose }: { source: Source; wide:
           Close
         </Button>
       </div>
-      <p className="text-ink-faint text-xs">Original PDF viewer coming next</p>
       <div className="flex flex-wrap items-center gap-2">
         <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
           Previous page
