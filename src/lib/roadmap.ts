@@ -16,7 +16,7 @@ export const LAYERS: Layer[] = [
     id: "discovery",
     name: "Discovery",
     summary: "Search open scholarly metadata across OpenAlex and arXiv, with filters and identifiers.",
-    status: "building",
+    status: "live",
   },
   {
     id: "library",
