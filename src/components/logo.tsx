@@ -14,7 +14,7 @@ export function Wordmark() {
   return (
     <span className="flex items-center gap-2">
       <StrataMark />
-      <span className="font-serif text-[1.2rem] leading-none font-medium tracking-[-0.01em]">
+      <span className="hidden font-serif text-[1.2rem] leading-none font-medium tracking-[-0.01em] min-[440px]:inline">
         Scholar<span className="text-ochre">Stratum</span>
       </span>
     </span>

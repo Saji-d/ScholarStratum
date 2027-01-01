@@ -1,115 +1,110 @@
 import Link from "next/link";
-import { LAYERS, type LayerStatus } from "@/lib/roadmap";
+import { StrataMark } from "@/components/logo";
+import { PaperCard } from "@/components/paper-card";
 import { SearchBox } from "@/components/search-box";
+import { Chip } from "@/components/ui/controls";
+import type { Paper } from "@/lib/scholarly/types";
 
-const STATUS_LABEL: Record<LayerStatus, string> = {
-  live: "Live",
-  building: "Building",
-  planned: "Planned",
+const RAGAS: Paper = {
+  key: "doi:10.48550/arxiv.2309.15217",
+  doi: "10.48550/arxiv.2309.15217",
+  arxivId: "2309.15217",
+  title: "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+  authors: ["Shahul Es", "Jithin James", "Luis Espinosa-Anke", "Steven Schockaert"].map((name) => ({ name })),
+  year: 2023,
+  venue: "arXiv",
+  openAccess: {
+    isOpen: true,
+    landingUrl: "https://arxiv.org/abs/2309.15217",
+    pdfUrl: "https://arxiv.org/pdf/2309.15217",
+  },
+  topics: [],
+  sources: ["arxiv"],
+  fullTextAvailable: true,
 };
 
-const BAND_FILL = [
-  "var(--stratum-1)",
-  "var(--stratum-2)",
-  "var(--stratum-3)",
-  "var(--stratum-4)",
-  "var(--stratum-5)",
-  "var(--ink)",
-];
-
 const PRINCIPLES = [
-  {
-    title: "Evidence before eloquence",
-    body: "An answer is only shown with the passages that support it — paper, section and page. When the evidence is thin, ScholarStratum says so instead of guessing.",
-  },
-  {
-    title: "Coverage you can see",
-    body: "Every result states where it came from and what was not searched. A “research gap” is reported as a gap in this corpus, never as proof that no work exists.",
-  },
-  {
-    title: "Useful without a model",
-    body: "Discovery, collections and notes work even when free AI quotas run out. Generative features pause rather than silently moving to a paid provider.",
-  },
-  {
-    title: "Open, measured, free",
-    body: "MIT licensed, runs on free infrastructure, and publishes its retrieval benchmarks with the dataset and method, including the weak spots.",
-  },
+  [
+    "Follow the source",
+    "Every result names the index that returned it and links to the original record when available.",
+  ],
+  [
+    "Make coverage visible",
+    "See which sources responded, how the ranking was assembled, and where a PDF is available to open.",
+  ],
+  [
+    "Keep your reading portable",
+    "Save a reading list as you go and export citation metadata to your reference manager.",
+  ],
+  ["Stay open", "The workspace is MIT licensed and discovery runs on openly available scholarly metadata."],
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-20 md:grid-cols-[1.15fr_1fr] md:pt-24">
-        <div className="flex flex-col justify-center">
-          <p className="text-ink-faint mb-5 font-mono text-xs tracking-wide">Open-source research intelligence</p>
-          <h1 className="font-serif text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.02] font-medium tracking-[-0.02em] text-balance">
-            Explore deeper.
-            <br />
-            <em className="text-ochre">Research smarter.</em>
-          </h1>
-          <p className="text-ink-soft mt-6 max-w-[34rem] text-lg leading-relaxed">
-            ScholarStratum helps you find papers, read them closely and ask questions across them — with every answer
-            tied to the passage it came from.
-          </p>
-          <div className="mt-9 max-w-xl">
-            <SearchBox autoFocus={false} />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="grid items-center gap-8 py-10 md:gap-10 md:py-16 lg:grid-cols-[1fr_1.07fr] lg:gap-14 lg:py-24">
+          <div className="min-w-0">
+            <p className="text-ochre-ink mb-3 font-mono text-xs">An open research workspace</p>
+            <h1 className="font-serif text-[clamp(2.9rem,6.6vw,5rem)] leading-[0.97] font-medium tracking-[-0.045em]">
+              Find your next <em className="text-ochre-ink block">paper.</em>
+            </h1>
+            <p className="text-ink-soft mt-5 max-w-lg text-base leading-relaxed sm:text-lg">
+              Start with a topic or DOI. Compare records across OpenAlex and arXiv, save what matters, and take
+              citations back to your writing.
+            </p>
+            <div className="mt-6 max-w-xl">
+              <SearchBox />
+            </div>
             <p className="text-ink-faint mt-3 text-sm">
               Try{" "}
-              <Link
-                className="decoration-rule hover:text-ink underline underline-offset-4"
-                href="/search?q=retrieval+augmented+generation+evaluation"
-              >
-                retrieval-augmented generation evaluation
-              </Link>{" "}
-              or a DOI.
+              <Link className="text-slate underline underline-offset-4" href="/search?q=retrieval+augmented+generation">
+                retrieval-augmented generation
+              </Link>
             </p>
           </div>
-        </div>
+          <section
+            aria-label="Example paper"
+            className="border-rule bg-paper-sunken min-w-0 rounded-2xl border p-2.5 sm:p-4"
+          >
+            <div className="text-ink-soft flex flex-wrap items-center justify-between gap-2 px-1 pb-2.5 font-mono text-xs sm:pb-3">
+              <span>From the search workspace</span>
+              <Link href="/search?q=10.48550%2FarXiv.2309.15217" className="text-slate underline underline-offset-4">
+                Look up this DOI ↗
+              </Link>
+            </div>
+            <PaperCard paper={RAGAS} preview />
+          </section>
+        </section>
 
-        <figure aria-labelledby="strata-caption" className="relative">
-          <ol className="flex flex-col gap-1.5">
-            {LAYERS.map((layer, i) => (
-              <li
-                key={layer.id}
-                className="animate-settle rounded-lg px-4 py-3"
-                style={{
-                  background: BAND_FILL[i],
-                  color: `var(--band-ink-${i + 1})`,
-                  marginLeft: `${[0, 6, 2, 10, 4, 0][i]}%`,
-                  marginRight: `${[4, 0, 8, 2, 6, 0][i]}%`,
-                  animationDelay: `${i * 90}ms`,
-                }}
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-serif text-lg font-medium">{layer.name}</span>
-                  <span
-                    className={`font-mono text-[0.7rem] tracking-wide ${layer.status === "live" ? "text-moss" : "opacity-70"}`}
-                  >
-                    {STATUS_LABEL[layer.status]}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-sm leading-snug opacity-80">{layer.summary}</p>
-              </li>
-            ))}
-          </ol>
-          <figcaption id="strata-caption" className="text-ink-faint mt-3 text-sm">
-            The stack, top to bottom. Each layer is marked with its real status and updated as it ships.
-          </figcaption>
-        </figure>
-      </section>
+        <section className="border-rule grid gap-4 border-y py-5 sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:gap-5">
+          <div className="flex items-start gap-3">
+            <StrataMark className="size-7 shrink-0" />
+            <div>
+              <Chip tone="good">What’s live</Chip>
+              <p className="text-ink-soft mt-1.5 text-sm">Discovery, reading lists and citation export</p>
+            </div>
+          </div>
+          <div>
+            <Chip>What’s next</Chip>
+            <p className="text-ink-soft mt-1.5 text-sm">PDF ingestion and passage-level evidence</p>
+          </div>
+          <Link href="/roadmap" className="text-slate text-sm font-semibold underline underline-offset-4">
+            View roadmap ↗
+          </Link>
+        </section>
+      </div>
 
-      <section className="border-rule bg-paper-raised border-t">
-        <div className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="max-w-xl font-serif text-3xl font-medium tracking-[-0.01em]">How it is meant to behave</h2>
-          <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {PRINCIPLES.map((p) => (
-              <div key={p.title} className="border-ochre/60 border-l-2 pl-5">
-                <dt className="font-medium">{p.title}</dt>
-                <dd className="text-ink-soft mt-2 leading-relaxed">{p.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <h2 className="font-serif text-3xl tracking-tight">Research principles</h2>
+        <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PRINCIPLES.map(([title, body]) => (
+            <div key={title} className="border-rule border-t pt-3">
+              <dt className="font-serif text-xl">{title}</dt>
+              <dd className="text-ink-soft mt-1.5 text-sm leading-relaxed">{body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );

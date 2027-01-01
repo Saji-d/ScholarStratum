@@ -1,6 +1,6 @@
 /**
  * Single source of truth for what is live vs planned.
- * The landing page renders this; update it only when a capability is verified in production.
+ * The roadmap renders this; update it only when a capability is verified in production.
  */
 export type LayerStatus = "live" | "building" | "planned";
 
