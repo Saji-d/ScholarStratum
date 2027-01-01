@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { AccountSlot } from "./account-slot";
 import { Wordmark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -32,6 +34,9 @@ export function SiteHeader() {
             GitHub
           </a>
           <ThemeToggle />
+          <Suspense fallback={<span className="ml-1 inline-block w-8" />}>
+            <AccountSlot />
+          </Suspense>
         </nav>
       </div>
     </header>
