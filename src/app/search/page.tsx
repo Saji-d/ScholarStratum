@@ -11,6 +11,7 @@ import { detectIdentifier } from "@/lib/scholarly/identifiers";
 import { lookupIdentifier } from "@/lib/scholarly/lookup";
 import { fuseRankedLists } from "@/lib/scholarly/merge";
 import { searchOpenAlex } from "@/lib/scholarly/openalex";
+import { allowPublicSearch, RATE_LIMITED_MESSAGE } from "@/lib/ratelimit";
 import { parseSearchParams } from "@/lib/scholarly/search";
 import type { Paper, SearchQuery, SourceResult } from "@/lib/scholarly/types";
 
@@ -41,7 +42,13 @@ function ResultList({ papers, saved }: { papers: Paper[]; saved: SavedMap }) {
 
 async function SourceStatus({ result }: { result: Promise<SourceResult> }) {
   const { source, papers, error, ms } = await result;
-  const status = error ? (/timed?\s*out|timeout/i.test(error) ? "timed out" : "failed") : `${papers.length} results`;
+  const status = error
+    ? /^Rate limited/.test(error)
+      ? "rate limited"
+      : /timed?\s*out|timeout/i.test(error)
+        ? "timed out"
+        : "failed"
+    : `${papers.length} results`;
   return (
     <Chip tone={error ? "warn" : "good"}>
       {SOURCES[source]} · {status} · {ms} ms
@@ -126,8 +133,17 @@ function SearchResults({ query }: { query: SearchQuery }) {
     ...result,
     papers: result.papers.filter((paper) => matchFilters(paper, query)),
   });
-  const openalex = searchOpenAlex({ ...query, limit: 20 }).then(filter);
-  const arxiv = searchArxiv({ ...query, limit: 10 }).then(filter);
+  const allowed = allowPublicSearch();
+  const limited = (source: SourceResult["source"]): SourceResult => ({
+    source,
+    papers: [],
+    error: RATE_LIMITED_MESSAGE,
+    ms: 0,
+  });
+  const openalex = allowed.then((ok) =>
+    ok ? searchOpenAlex({ ...query, limit: 20 }).then(filter) : limited("openalex"),
+  );
+  const arxiv = allowed.then((ok) => (ok ? searchArxiv({ ...query, limit: 10 }).then(filter) : limited("arxiv")));
   const saved = getSavedKeyMap();
   return (
     <div className="mt-6">
