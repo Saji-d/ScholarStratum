@@ -1,8 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { LIMITS } from "./config";
+import { BUDGETS, DAY_SECONDS, LIMITS, MONTH_SECONDS } from "./config";
 import { embeddingProvider, toVectorLiteral } from "./embed";
-import { consumeQuota } from "./quota";
+import { reserveQuota } from "./quota";
 
 /**
  * Semantic evidence retrieval. Returns source passages, never generated text.
@@ -31,7 +31,15 @@ export type EvidencePassage = {
 };
 
 export type EvidenceResult =
-  | { ok: true; mode: "semantic" | "lexical"; passages: EvidencePassage[]; insufficient: boolean; ms: number }
+  | {
+      ok: true;
+      mode: "semantic" | "lexical";
+      passages: EvidencePassage[];
+      insufficient: boolean;
+      /** Semantic search was requested but its budget was spent or the embedding service failed, so keyword search ran. */
+      degraded: boolean;
+      ms: number;
+    }
   | { ok: false; error: "quota" | "unavailable" | "invalid" | "server" };
 
 type Row = {
@@ -56,21 +64,55 @@ export async function searchEvidence(
 ): Promise<EvidenceResult> {
   const q = query.trim();
   if (q.length < 3 || q.length > 500) return { ok: false, error: "invalid" };
-  const perMinute = await consumeQuota(`user:${userId}`, "evidence-min", LIMITS.evidenceQueriesPerMinute, 60);
-  const perDay = perMinute && (await consumeQuota(`user:${userId}`, "evidence-day", LIMITS.evidenceQueriesPerDay));
-  if (!perMinute || !perDay) return { ok: false, error: "quota" };
+  const userOk = await reserveQuota([
+    { key: `user:${userId}`, bucket: "evidence-min", limit: LIMITS.evidenceQueriesPerMinute, window: 60, cost: 1 },
+    {
+      key: `user:${userId}`,
+      bucket: "evidence-day",
+      limit: LIMITS.evidenceQueriesPerDay,
+      window: DAY_SECONDS,
+      cost: 1,
+    },
+  ]);
+  if (!userOk) return { ok: false, error: "quota" };
+
+  // Embedding the query costs one Edge Function invocation from the project-wide search budget. When that
+  // budget is spent, degrade to keyword search (no invocation) instead of failing.
+  let degraded = false;
+  if (mode === "semantic") {
+    const budgetOk = await reserveQuota([
+      { key: "global", bucket: "search-inv-day", limit: BUDGETS.searchInvocationsPerDay, window: DAY_SECONDS, cost: 1 },
+      {
+        key: "global",
+        bucket: "search-inv-month",
+        limit: BUDGETS.searchInvocationsPerMonth,
+        window: MONTH_SECONDS,
+        cost: 1,
+      },
+    ]);
+    if (!budgetOk) {
+      mode = "lexical";
+      degraded = true;
+    }
+  }
 
   const started = Date.now();
-  let rows: Row[];
+  let rows: Row[] = [];
+  // If the embedding service is unconfigured, restricted or failing, keyword search still works.
+  let vector: number[] | null = null;
   if (mode === "semantic") {
     const provider = embeddingProvider();
-    if (!provider) return { ok: false, error: "unavailable" };
-    let vector: number[];
     try {
-      [vector] = await provider.embed([q]);
+      if (provider) [vector] = await provider.embed([q]);
     } catch {
-      return { ok: false, error: "unavailable" };
+      vector = null;
     }
+    if (!vector) {
+      mode = "lexical";
+      degraded = true;
+    }
+  }
+  if (mode === "semantic" && vector) {
     const { data, error } = await supabase.rpc("match_passages", {
       query_embedding: toVectorLiteral(vector),
       p_document_ids: documentIds,
@@ -108,5 +150,5 @@ export async function searchEvidence(
   }));
   const insufficient =
     passages.length === 0 || (mode === "semantic" && passages[0].score < INSUFFICIENT_EVIDENCE_BELOW);
-  return { ok: true, mode, passages, insufficient, ms: Date.now() - started };
+  return { ok: true, mode, passages, insufficient, degraded, ms: Date.now() - started };
 }

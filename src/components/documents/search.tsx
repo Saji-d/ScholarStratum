@@ -211,6 +211,11 @@ export function DocumentSearch({
       )}
       {display && (
         <div className="border-rule mt-5 space-y-3 border-t pt-4">
+          {display.ok && display.degraded && (
+            <InlineStatus>
+              Semantic search isn’t available right now, so these results come from keyword search.
+            </InlineStatus>
+          )}
           {!display.ok ? (
             <InlineStatus error>{errors[display.error]}</InlineStatus>
           ) : display.insufficient || !passages.length ? (
