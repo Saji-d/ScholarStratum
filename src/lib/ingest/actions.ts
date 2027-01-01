@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { documentsEnabled } from "./config";
-import { searchEvidence, type EvidenceResult } from "./evidence";
+import { EVIDENCE_MODES, searchEvidence, type EvidenceResult } from "./evidence";
 import { advanceDocument, cancelDocument, deleteDocument, retryDocument, type StepResult } from "./pipeline";
 
 const uuid = z.string().uuid();
@@ -55,7 +55,7 @@ export async function removeDocument(documentId: string): Promise<boolean> {
 const searchInput = z.object({
   query: z.string().trim().min(3).max(500),
   documentIds: z.array(uuid).max(50).nullable(),
-  mode: z.enum(["semantic", "lexical"]).default("semantic"),
+  mode: z.enum(EVIDENCE_MODES).default("semantic"),
 });
 
 export async function findEvidence(input: unknown): Promise<EvidenceResult> {

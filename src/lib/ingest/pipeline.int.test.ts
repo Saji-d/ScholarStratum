@@ -85,6 +85,10 @@ describe.skipIf(!enabled)("document ingestion pipeline (local stack)", () => {
     const lex = await evidence.searchEvidence(alice.client, alice.id, words, null, "lexical");
     expect(lex.ok && lex.passages.length).toBeGreaterThan(0);
 
+    const hybrid = await evidence.searchEvidence(alice.client, alice.id, words, [reg.documentId], "hybrid");
+    expect(hybrid).toMatchObject({ ok: true, mode: "hybrid", degraded: false });
+    expect(hybrid.ok && hybrid.passages.length).toBeGreaterThan(0);
+
     // another user: no documents, no passages, no evidence, cannot delete or process
     const bob = await makeUser("bob");
     const bobDocs = await bob.client.from("documents").select("id");
@@ -191,9 +195,21 @@ describe.skipIf(!enabled)("document ingestion pipeline (local stack)", () => {
       const failed = await evidence.searchEvidence(erin.client, erin.id, "zzfailembedzz retrieval", null, "semantic");
       expect(failed.ok && failed.degraded && failed.mode === "lexical").toBe(true);
 
+      const failedHybrid = await evidence.searchEvidence(
+        erin.client,
+        erin.id,
+        "zzfailembedzz retrieval",
+        null,
+        "hybrid",
+      );
+      expect(failedHybrid).toMatchObject({ ok: true, mode: "lexical", degraded: true });
+
       await fill("search-inv-day", BUDGETS.searchInvocationsPerDay);
       const r = await evidence.searchEvidence(erin.client, erin.id, "retrieval evaluation passages", null, "semantic");
       expect(r.ok).toBe(true);
+      const spentHybrid = await evidence.searchEvidence(erin.client, erin.id, "retrieval", null, "hybrid");
+      expect(spentHybrid).toMatchObject({ ok: true, mode: "lexical", degraded: true });
+      expect(spentHybrid.ok && spentHybrid.passages.length).toBeGreaterThan(0);
       if (r.ok) {
         expect(r.degraded).toBe(true);
         expect(r.mode).toBe("lexical");

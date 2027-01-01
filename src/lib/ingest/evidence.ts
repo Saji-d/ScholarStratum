@@ -5,7 +5,7 @@ import { embeddingProvider, toVectorLiteral } from "./embed";
 import { reserveQuota } from "./quota";
 
 /**
- * Semantic evidence retrieval. Returns source passages, never generated text.
+ * Evidence retrieval. Returns source passages, never generated text.
  * Retrieval runs with the signed-in user's client, so RLS and the auth.uid() filter inside the SQL
  * functions restrict the search to the caller's own passages before anything is ranked.
  */
@@ -30,13 +30,16 @@ export type EvidencePassage = {
   score: number;
 };
 
+export const EVIDENCE_MODES = ["semantic", "lexical", "hybrid"] as const;
+export type EvidenceMode = (typeof EVIDENCE_MODES)[number];
+
 export type EvidenceResult =
   | {
       ok: true;
-      mode: "semantic" | "lexical";
+      mode: EvidenceMode;
       passages: EvidencePassage[];
       insufficient: boolean;
-      /** Semantic search was requested but its budget was spent or the embedding service failed, so keyword search ran. */
+      /** The embedding budget was spent or the embedding service failed, so keyword search ran. */
       degraded: boolean;
       ms: number;
     }
@@ -60,7 +63,7 @@ export async function searchEvidence(
   userId: string,
   query: string,
   documentIds: string[] | null,
-  mode: "semantic" | "lexical" = "semantic",
+  mode: EvidenceMode = "semantic",
 ): Promise<EvidenceResult> {
   const q = query.trim();
   if (q.length < 3 || q.length > 500) return { ok: false, error: "invalid" };
@@ -79,7 +82,8 @@ export async function searchEvidence(
   // Embedding the query costs one Edge Function invocation from the project-wide search budget. When that
   // budget is spent, degrade to keyword search (no invocation) instead of failing.
   let degraded = false;
-  if (mode === "semantic") {
+  const hybridRequested = mode === "hybrid";
+  if (mode !== "lexical") {
     const budgetOk = await reserveQuota([
       { key: "global", bucket: "search-inv-day", limit: BUDGETS.searchInvocationsPerDay, window: DAY_SECONDS, cost: 1 },
       {
@@ -97,10 +101,10 @@ export async function searchEvidence(
   }
 
   const started = Date.now();
-  let rows: Row[] = [];
+  let rows: Row[];
   // If the embedding service is unconfigured, restricted or failing, keyword search still works.
   let vector: number[] | null = null;
-  if (mode === "semantic") {
+  if (mode !== "lexical") {
     const provider = embeddingProvider();
     try {
       if (provider) [vector] = await provider.embed([q]);
@@ -112,7 +116,16 @@ export async function searchEvidence(
       degraded = true;
     }
   }
-  if (mode === "semantic" && vector) {
+  if (hybridRequested) {
+    const { data, error } = await supabase.rpc("search_passages_hybrid", {
+      q,
+      query_embedding: vector ? toVectorLiteral(vector) : null,
+      p_document_ids: documentIds,
+      p_limit: 8,
+    });
+    if (error) return { ok: false, error: "server" };
+    rows = data as Row[];
+  } else if (mode === "semantic" && vector) {
     const { data, error } = await supabase.rpc("match_passages", {
       query_embedding: toVectorLiteral(vector),
       p_document_ids: documentIds,
