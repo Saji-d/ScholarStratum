@@ -1,5 +1,7 @@
 # M2 retrieval evaluation
 
+> **Reporting corrections (2027-01-02):** the numbers below are unchanged. How the M2 progress report summarised them (held-out abstention, local vs hosted latency, parity) is corrected in [m2-corrections.md](m2-corrections.md).
+
 Dense retrieval found the labeled evidence within ten results for 22 of 35 answerable queries. The shipped keyword baseline (any-term matching) also found 22 of 35 within ten, but ranks the evidence lower: MRR@10 0.408 dense versus 0.268 keyword, and 10 versus 4 at rank 1. The first keyword baseline, which required every query term, found only 5 of 35. Dense returned a result for every negative query. Its calibrated score cutoff caught two of five negatives on the held-out split without rejecting any held-out answerable query. Hosted embeddings match the local evaluation model exactly (cosine 1.000000 on six passages).
 
 ## Corpus and queries
