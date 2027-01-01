@@ -5,7 +5,7 @@ import { ThemeToggle } from "./theme-toggle";
 const NAV = [
   { href: "/search", label: "Discover" },
   { href: "/library", label: "Library" },
-  { href: "/status", label: "Status" },
+  { href: "/status", label: "Status", wide: true },
 ];
 
 export function SiteHeader() {
@@ -15,12 +15,12 @@ export function SiteHeader() {
         <Link href="/" aria-label="ScholarStratum home" className="rounded">
           <Wordmark />
         </Link>
-        <nav aria-label="Primary" className="flex items-center gap-1">
+        <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className="text-ink-soft hover:bg-paper-sunken hover:text-ink rounded-md px-3 py-1.5 text-sm transition-colors"
+              className={`text-ink-soft hover:bg-paper-sunken hover:text-ink rounded-md px-2.5 py-1.5 text-sm transition-colors sm:px-3 ${n.wide ? "hidden sm:block" : ""}`}
             >
               {n.label}
             </Link>

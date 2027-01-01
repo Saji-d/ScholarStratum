@@ -25,6 +25,12 @@
   --stratum-3: #c0a57a;
   --stratum-4: #8f7656;
   --stratum-5: #4d4538;
+  --band-ink-1: var(--ink);
+  --band-ink-2: var(--ink);
+  --band-ink-3: var(--ink);
+  --band-ink-4: var(--paper);
+  --band-ink-5: var(--paper);
+  --band-ink-6: var(--paper);
 }
 
 :root[data-theme="dark"] {
@@ -46,6 +52,12 @@
   --stratum-3: #33373c;
   --stratum-4: #4a4a45;
   --stratum-5: #6f6556;
+  --band-ink-1: var(--ink);
+  --band-ink-2: var(--ink);
+  --band-ink-3: var(--ink);
+  --band-ink-4: var(--ink);
+  --band-ink-5: var(--ink);
+  --band-ink-6: var(--paper);
 }
 
 @theme inline {

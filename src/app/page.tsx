@@ -8,12 +8,6 @@ const STATUS_LABEL: Record<LayerStatus, string> = {
   planned: "Planned",
 };
 
-const STATUS_STYLE: Record<LayerStatus, string> = {
-  live: "text-moss",
-  building: "text-ochre",
-  planned: "text-ink-faint",
-};
-
 const BAND_FILL = [
   "var(--stratum-1)",
   "var(--stratum-2)",
@@ -22,7 +16,6 @@ const BAND_FILL = [
   "var(--stratum-5)",
   "var(--ink)",
 ];
-const BAND_TEXT = ["text-ink", "text-ink", "text-ink", "text-paper", "text-paper", "text-paper"];
 
 const PRINCIPLES = [
   {
@@ -78,9 +71,10 @@ export default function Home() {
             {LAYERS.map((layer, i) => (
               <li
                 key={layer.id}
-                className={`animate-settle rounded-lg px-4 py-3 ${BAND_TEXT[i]}`}
+                className="animate-settle rounded-lg px-4 py-3"
                 style={{
                   background: BAND_FILL[i],
+                  color: `var(--band-ink-${i + 1})`,
                   marginLeft: `${[0, 6, 2, 10, 4, 0][i]}%`,
                   marginRight: `${[4, 0, 8, 2, 6, 0][i]}%`,
                   animationDelay: `${i * 90}ms`,
@@ -89,7 +83,7 @@ export default function Home() {
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-serif text-lg font-medium">{layer.name}</span>
                   <span
-                    className={`font-mono text-[0.7rem] tracking-wide ${i < 3 ? STATUS_STYLE[layer.status] : "opacity-75"}`}
+                    className={`font-mono text-[0.7rem] tracking-wide ${layer.status === "live" ? "text-moss" : "opacity-70"}`}
                   >
                     {STATUS_LABEL[layer.status]}
                   </span>
