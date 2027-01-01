@@ -140,4 +140,66 @@ describe.skipIf(!enabled)("document ingestion pipeline (local stack)", () => {
     const r = await pipeline.registerUpload(dave.id, "paper.pdf", pdf);
     expect(r).toEqual({ ok: false, error: "quota_uploads" });
   });
+  it("pauses indexing and degrades to keyword search when project-wide budgets are spent", async () => {
+    const erin = await makeUser("erin");
+    const { BUDGETS, DAY_SECONDS } = await import("./config");
+    const windowStart = new Date(Math.floor(Date.now() / 1000 / DAY_SECONDS) * DAY_SECONDS * 1000).toISOString();
+    const saved = new Map<string, number | null>();
+    async function fill(bucket: string, limit: number) {
+      const { data } = await admin
+        .from("rate_limits")
+        .select("count")
+        .eq("key", "global")
+        .eq("bucket", bucket)
+        .eq("window_start", windowStart)
+        .maybeSingle();
+      if (!saved.has(bucket)) saved.set(bucket, (data?.count as number | undefined) ?? null);
+      await admin.from("rate_limits").upsert({ key: "global", bucket, window_start: windowStart, count: limit });
+    }
+    async function restore(bucket: string) {
+      const before = saved.get(bucket);
+      const match = admin.from("rate_limits");
+      if (before === null || before === undefined)
+        await match.delete().eq("key", "global").eq("bucket", bucket).eq("window_start", windowStart);
+      else
+        await match.update({ count: before }).eq("key", "global").eq("bucket", bucket).eq("window_start", windowStart);
+    }
+    try {
+      const reg = await pipeline.registerUpload(erin.id, "paper.pdf", pdf);
+      if (!reg.ok) throw new Error(reg.error);
+
+      await fill("ingest-inv-day", BUDGETS.ingestInvocationsPerDay);
+      let step = await pipeline.advanceDocument(reg.documentId, erin.id, 5_000);
+      for (let i = 0; i < 5 && !step.quota; i++) step = await pipeline.advanceDocument(reg.documentId, erin.id, 5_000);
+      expect(step.quota).toBe(true);
+      expect(step.status).toBe("embedding");
+      const { data: paused } = await admin.from("documents").select("embedded_count").eq("id", reg.documentId).single();
+      expect(paused?.embedded_count).toBe(0);
+      // the user's own daily allowance was not charged for the refused batch
+      const { data: userRow } = await admin
+        .from("rate_limits")
+        .select("count")
+        .eq("key", `user:${erin.id}`)
+        .eq("bucket", "embed")
+        .maybeSingle();
+      expect(userRow?.count ?? 0).toBe(0);
+
+      await restore("ingest-inv-day");
+      expect((await runToCompletion(reg.documentId, erin.id)).status).toBe("ready");
+
+      // an embedding-service failure also falls back to keyword search instead of failing the request
+      const failed = await evidence.searchEvidence(erin.client, erin.id, "zzfailembedzz retrieval", null, "semantic");
+      expect(failed.ok && failed.degraded && failed.mode === "lexical").toBe(true);
+
+      await fill("search-inv-day", BUDGETS.searchInvocationsPerDay);
+      const r = await evidence.searchEvidence(erin.client, erin.id, "retrieval evaluation passages", null, "semantic");
+      expect(r.ok).toBe(true);
+      if (r.ok) {
+        expect(r.degraded).toBe(true);
+        expect(r.mode).toBe("lexical");
+      }
+    } finally {
+      for (const bucket of saved.keys()) await restore(bucket);
+    }
+  });
 });
