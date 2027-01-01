@@ -58,7 +58,7 @@ export function DocumentWorkspace({ initialDocuments }: { initialDocuments: Docu
         >
           Document library{" "}
           <span className="text-ink-soft text-xs">
-            {documents.length} PDFs · {libraryOpen ? "Hide" : "Manage"}
+            {documents.length} {documents.length === 1 ? "PDF" : "PDFs"} · {libraryOpen ? "Hide" : "Manage"}
           </span>
         </button>
         <div id="workspace-documents" className={libraryOpen ? "" : "hidden lg:block"}>
