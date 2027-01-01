@@ -1,6 +1,16 @@
 "use client";
 
-import { createContext, useContext, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import type { Paper } from "@/lib/scholarly/types";
 import { CiteActions, PaperLinks } from "./paper-actions";
 import { PaperCard, SOURCE_NAME } from "./paper-card";
@@ -8,7 +18,10 @@ import { Button, Chip } from "./ui/controls";
 import { SaveStateProvider } from "./save-button";
 import { Sheet } from "./ui/sheet";
 
-const Selection = createContext<{ selected?: Paper; select: (paper: Paper) => void } | null>(null);
+type Registration = (element: HTMLElement, paper: Paper) => () => void;
+const Selection = createContext<{ selected?: Paper; select: (paper: Paper) => void; register: Registration } | null>(
+  null,
+);
 const desktop = "(min-width: 1024px)";
 
 function subscribe(callback: () => void) {
@@ -19,6 +32,21 @@ function subscribe(callback: () => void) {
 
 export function PaperWorkspace({ children }: { children: ReactNode }) {
   const [selected, select] = useState<Paper>();
+  const [firstResult, setFirstResult] = useState<Paper>();
+  const results = useRef(new Map<HTMLElement, Paper>());
+  const register = useCallback<Registration>((element, paper) => {
+    function updateFirst() {
+      const visible = [...results.current.keys()].filter((card) => card.getClientRects().length);
+      visible.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      setFirstResult(visible.length ? results.current.get(visible[0]) : undefined);
+    }
+    results.current.set(element, paper);
+    updateFirst();
+    return () => {
+      results.current.delete(element);
+      updateFirst();
+    };
+  }, []);
   const trigger = useRef<HTMLElement | null>(null);
   const id = useId();
   const wide = useSyncExternalStore(
@@ -38,12 +66,16 @@ export function PaperWorkspace({ children }: { children: ReactNode }) {
     });
   }
 
-  const detail = selected && <PaperDetail key={selected.key} paper={selected} labelId={id} close={close} />;
+  const current = selected ?? (wide ? firstResult : undefined);
+  const detail = current && (
+    <PaperDetail key={current.key} paper={current} labelId={id} close={selected ? close : undefined} />
+  );
   return (
     <SaveStateProvider>
       <Selection.Provider
         value={{
-          selected,
+          selected: current,
+          register,
           select: (paper) => {
             trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             select(paper);
@@ -88,28 +120,35 @@ export function WorkspaceCard({
   source?: keyof typeof SOURCE_NAME | null;
 }) {
   const selection = useContext(Selection);
+  const card = useRef<HTMLDivElement>(null);
+  const register = selection?.register;
+  useEffect(() => {
+    if (card.current && register) return register(card.current, paper);
+  }, [register, paper]);
   const savedId =
     saved?.[paper.key] ??
     (paper.doi ? saved?.[`doi:${paper.doi}`] : undefined) ??
     (paper.arxivId ? saved?.[`arxiv:${paper.arxivId}`] : undefined);
   return (
-    <PaperCard
-      paper={paper}
-      savedId={savedId}
-      signedIn={saved !== null}
-      source={source}
-      selected={selection?.selected?.key === paper.key}
-      onSelect={() => selection?.select(paper)}
-    />
+    <div ref={card}>
+      <PaperCard
+        paper={paper}
+        savedId={savedId}
+        signedIn={saved !== null}
+        source={source}
+        selected={selection?.selected?.key === paper.key}
+        onSelect={() => selection?.select(paper)}
+      />
+    </div>
   );
 }
 
-function PaperDetail({ paper, labelId, close }: { paper: Paper; labelId: string; close: () => void }) {
+function PaperDetail({ paper, labelId, close }: { paper: Paper; labelId: string; close?: () => void }) {
   return (
     <div className="space-y-4 [overflow-wrap:anywhere]">
       <div className="flex items-center justify-between gap-2">
         <span className="text-ink-faint font-mono text-xs">Paper details</span>
-        <Button onClick={close}>Close</Button>
+        {close && <Button onClick={close}>Close</Button>}
       </div>
       <h2 id={labelId} className="font-serif text-3xl leading-tight">
         {paper.title}

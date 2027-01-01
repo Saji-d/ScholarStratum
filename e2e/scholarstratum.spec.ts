@@ -37,6 +37,12 @@ test("provider failure preserves available results", async ({ page }) => {
 test("detail panel responds to viewport and Escape", async ({ page, isMobile }) => {
   await page.goto("/search?q=ragas");
   const title = page.getByRole("button", { name: /Ragas: Automated Evaluation/i }).first();
+  if (!isMobile) {
+    await expect(
+      page.getByLabel("Paper details").getByRole("heading", { name: /Ragas: Automated Evaluation/i }),
+    ).toBeVisible();
+    await expect(title).not.toBeFocused();
+  }
   await title.click();
   if (isMobile) {
     await expect(page.getByRole("dialog")).toBeVisible();
@@ -77,9 +83,9 @@ test("theme persists after reload", async ({ page }) => {
 });
 
 test("responsive navigation has no horizontal overflow", async ({ page }) => {
-  for (const width of [320, 390]) {
+  for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const path of ["/", "/search?q=ragas", "/library", "/sign-in"]) {
+    for (const path of ["/", "/search?q=ragas", "/library", "/sign-in", "/documents"]) {
       await page.goto(path);
       expect(
         await page.evaluate(() => document.scrollingElement!.scrollWidth <= innerWidth),
@@ -103,7 +109,7 @@ test("private library headers and safe callback redirect", async ({ request, pag
 });
 
 test("main pages have one h1 and skip link focuses main", async ({ page }) => {
-  for (const path of ["/", "/search?q=ragas", "/library", "/sign-in"]) {
+  for (const path of ["/", "/search?q=ragas", "/library", "/sign-in", "/documents"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toHaveCount(1);
     const skip = page.getByRole("link", { name: /skip to content/i });
@@ -111,4 +117,16 @@ test("main pages have one h1 and skip link focuses main", async ({ page }) => {
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
   }
+});
+
+test("paper citations are grouped behind Cite", async ({ page }) => {
+  await page.goto("/search?q=ragas");
+  const card = page.locator("[data-final-results] article").first();
+  await expect(card.getByRole("link", { name: /^Read / })).toBeVisible();
+  await expect(card.getByRole("link", { name: "Download RIS" })).toBeHidden();
+  await card.getByText("Cite", { exact: true }).click();
+  await expect(card.getByRole("button", { name: "Copy BibTeX" })).toBeVisible();
+  const download = page.waitForEvent("download");
+  await card.getByRole("link", { name: "Download RIS" }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.ris$/);
 });
