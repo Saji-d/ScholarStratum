@@ -2,7 +2,7 @@
 -- Run: supabase test db   (local stack; never against production)
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(26);
 
 -- two users
 insert into auth.users (id, email, raw_user_meta_data, aud, role)
@@ -21,8 +21,10 @@ $$;
 -- ---------------------------------------------------------- Alice builds a workspace
 select pg_temp.act_as('00000000-0000-0000-0000-00000000000a');
 
+select set_config('role', 'service_role', true), set_config('request.jwt.claims', '{"role":"service_role"}', true);
 select lives_ok($$ select public.upsert_paper('{"key":"doi:10.1234/abc","doi":"10.1234/abc","title":"Original title","authors":[{"name":"Ada"}],"sources":["openalex"]}') $$,
-  'authenticated user can add paper metadata via upsert_paper');
+  'trusted server (service_role) can add verified paper metadata');
+select pg_temp.act_as('00000000-0000-0000-0000-00000000000a');
 select lives_ok($$ insert into public.saved_papers (paper_id) select id from public.papers where key = 'doi:10.1234/abc' $$,
   'Alice saves a paper');
 select lives_ok($$ insert into public.collections (name) values ('Thesis') $$, 'Alice creates a collection');
@@ -39,7 +41,12 @@ select throws_ok($$ insert into public.papers (key, title) values ('doi:10.9999/
   'direct insert into shared papers is denied');
 select throws_ok($$ update public.papers set title = 'vandalised' $$, '42501', null,
   'direct update of shared papers is denied');
-select public.upsert_paper('{"key":"doi:10.1234/abc","title":"Attacker title","abstract":"filled"}');
+select throws_ok($$ select public.upsert_paper('{"key":"doi:10.1234/abc","title":"Attacker title","abstract":"poison"}') $$, '42501', null,
+  'authenticated users cannot call upsert_paper (no metadata poisoning)');
+select throws_ok($$ select public.upsert_paper('{"key":"doi:10.6666/fake","title":"Fabricated paper"}') $$, '42501', null,
+  'authenticated users cannot create fabricated canonical papers');
+select set_config('role', 'service_role', true), set_config('request.jwt.claims', '{"role":"service_role"}', true);
+select public.upsert_paper('{"key":"doi:10.1234/abc","title":"Different title","abstract":"filled"}');
 select is((select title from public.papers where key = 'doi:10.1234/abc'), 'Original title',
   'upsert_paper never overwrites an existing title');
 
