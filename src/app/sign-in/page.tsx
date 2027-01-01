@@ -46,9 +46,20 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
           <li>Private notes, tags and reading status, visible only to you.</li>
           <li>Export any selection as BibTeX or RIS.</li>
         </ul>
-        <p className="text-ink-faint mt-6 text-sm">
-          We store your name and email from the provider, and nothing else about you.
-        </p>
+        <div className="text-ink-faint mt-6 space-y-2 text-sm leading-relaxed">
+          <p>
+            <strong className="text-ink-soft font-medium">Account:</strong> the name, email and profile picture link
+            that Google or GitHub shares, kept by our authentication service to identify your account.
+          </p>
+          <p>
+            <strong className="text-ink-soft font-medium">Workspace:</strong> the papers, collections, notes, tags and
+            reading status you create, stored so you can use them across devices. Only your account can read them.
+          </p>
+          <p>
+            Discovery searches are sent to OpenAlex, arXiv and Crossref to find papers. Your private notes and research
+            workspace are never sent to AI model providers.
+          </p>
+        </div>
       </section>
       <section className="border-rule bg-paper-raised rounded-2xl border p-7 shadow-[0_1px_0_var(--rule)] sm:p-9">
         <h2 className="font-serif text-2xl font-medium">Sign in</h2>
