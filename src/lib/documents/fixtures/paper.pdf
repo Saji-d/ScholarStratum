@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /PageLabels << /Nums [0 << /S /r /St 4 >> 1 << /S /D /St 10 >>] >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [5 0 R 7 0 R 9 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Title (Synthetic PDF paper) /Author (Fixture Author) >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 623 >>
+stream
+BT /F1 11 Tf 1 0 0 1 72 756 Tm (Synthetic Workshop Proceedings) Tj ET
+BT /F1 14 Tf 1 0 0 1 72 685 Tm (Abstract) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 665 Tm (The study evaluates deterministic page attribution.) Tj ET
+BT /F1 14 Tf 1 0 0 1 72 630 Tm (1 Introduction) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 610 Tm (This synthetic study tracks page offsets and docu-) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 596 Tm (ment boundaries. The first sample uses plain text.) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 565 Tm (A second sample checks paragraph layout. A third sample checks hashing.) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 34 Tm (Fixture for extraction testing) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 572 >>
+stream
+BT /F1 11 Tf 1 0 0 1 72 756 Tm (Synthetic Workshop Proceedings) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 700 Tm (The introduction continues on a second physical page.) Tj ET
+BT /F1 14 Tf 1 0 0 1 72 665 Tm (2.3 Method) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 645 Tm (We inspect left column text first.) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 631 Tm (Each column contains a short note.) Tj ET
+BT /F1 11 Tf 1 0 0 1 340 645 Tm (This note sits in the right column.) Tj ET
+BT /F1 11 Tf 1 0 0 1 340 631 Tm (Its order is best effort.) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 34 Tm (Fixture for extraction testing) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 419 >>
+stream
+BT /F1 11 Tf 1 0 0 1 72 756 Tm (Synthetic Workshop Proceedings) Tj ET
+BT /F1 14 Tf 1 0 0 1 72 685 Tm (Results) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 665 Tm (The synthetic source includes several short sentences.) Tj ET
+BT /F1 14 Tf 1 0 0 1 72 630 Tm (References) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 610 Tm (Fixture bibliography entry for exclusion testing.) Tj ET
+BT /F1 11 Tf 1 0 0 1 72 34 Tm (Fixture for extraction testing) Tj ET
+
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000125 00000 n 
+0000000194 00000 n 
+0000000264 00000 n 
+0000000339 00000 n 
+0000000465 00000 n 
+0000001139 00000 n 
+0000001265 00000 n 
+0000001888 00000 n 
+0000002015 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 4 0 R >>
+startxref
+2486
+%%EOF
