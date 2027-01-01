@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "v3-001",
+    "category": "technical",
+    "split": "dev",
+    "query": "How does Ragas measure the similarity between each reconstructed question and the original question?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "calculate the similarity sim(q, qi) with the original question q, as the cosine between the corresponding embeddings"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-002",
+    "category": "factual",
+    "split": "dev",
+    "query": "Which model generated the embeddings in the Ragas answer relevance experiment?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "the text-embedding-ada-002 model"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-003",
+    "category": "numerical",
+    "split": "dev",
+    "query": "What proportion of WikiEval faithfulness judgments did the proposed Ragas metric match?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [4],
+      "snippet": "Faith. Ans. Rel. Cont. Rel.\n\nRagas 0.95 0.78 0.70"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-004",
+    "category": "paraphrase",
+    "split": "dev",
+    "query": "Which dimension can penalize a reply for going off on tangents even if the additional material is true?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "answer relevance does not take into account factuality, but penalises cases where the answer is incomplete or where it contains redundant information"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-005",
+    "category": "factual",
+    "split": "dev",
+    "query": "Which language model ran the evaluation prompts in the Ragas experiments?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "all prompts are evaluated using the gpt-3.5-turbo-16k model"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-006",
+    "category": "technical",
+    "split": "dev",
+    "query": "What has to be possible with every assertion in a response for Ragas to call the response faithful?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "the claims that are made in the answer can be inferred from the context"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-007",
+    "category": "paraphrase",
+    "split": "dev",
+    "query": "What answer-independent input does the Ragas context metric judge for whether it contains unnecessary material?",
+    "gold": {
+      "document": "2309.15217v2.pdf",
+      "pages": [2],
+      "snippet": "context c(q) is considered relevant to the extent that it exclusively contains information that is needed"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-008",
+    "category": "factual",
+    "split": "dev",
+    "query": "Which model generates the synthetic examples in the ARES experiments?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [4],
+      "snippet": "For generating our synthetic datasets, we use FLAN-T5 XXL"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-009",
+    "category": "technical",
+    "split": "dev",
+    "query": "How many judges does ARES train per scoring dimension and what output type does each use?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [2],
+      "snippet": "For each metric, a separate LLM with a binary classifier head is fine-tuned to classify positive and negative examples"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-010",
+    "category": "numerical",
+    "split": "dev",
+    "query": "Across how many knowledge-intensive tasks was ARES evaluated?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [0],
+      "snippet": "eight different knowledge-intensive tasks"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-011",
+    "category": "factual",
+    "split": "dev",
+    "query": "What index implementation does ARES use for dense similarity search?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [4],
+      "snippet": "FAISS IndexFlatL2 for indexing"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-012",
+    "category": "paraphrase",
+    "split": "dev",
+    "query": "What does a generated search request have to find before ARES keeps it as a positive example?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [2],
+      "snippet": "a given query can retrieve its original passage as the top result using its retriever"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-013",
+    "category": "technical",
+    "split": "dev",
+    "query": "Which point from each uncertainty interval determines the ARES leaderboard order?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [3],
+      "snippet": "find the midpoint of each confidence interval and use the midpoints to rank the RAG systems"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-014",
+    "category": "factual",
+    "split": "dev",
+    "query": "What open-source evaluator release was used as the ARES comparator?",
+    "gold": {
+      "document": "2311.09476v2.pdf",
+      "pages": [4],
+      "snippet": "version 0.0.18 of RAGAS"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-015",
+    "category": "factual",
+    "split": "dev",
+    "query": "What metric do the Self-RAG authors use on the biography task?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [6],
+      "snippet": "We use FactScore (Min et al., 2023) to evaluate biographies"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-016",
+    "category": "numerical",
+    "split": "dev",
+    "query": "How many instruction and output pairs went into the Self-RAG training dataset?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [6],
+      "snippet": "150k instruction-output pairs"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-017",
+    "category": "paraphrase",
+    "split": "dev",
+    "query": "What signal allows the generator itself to request an external lookup partway through its response?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [0],
+      "snippet": "outputs a retrieval token that calls a retriever model on demand"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-018",
+    "category": "technical",
+    "split": "dev",
+    "query": "What decoding rule is used to pick each token before segment-level scoring in Self-RAG?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [6],
+      "snippet": "For a token-level generation, we use greedy decoding"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-019",
+    "category": "factual",
+    "split": "dev",
+    "query": "Which retriever provided the fixed passages for the ASQA experiment?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [6],
+      "snippet": "for ASQA, we use the author-provided top 5 documents by GTR-XXL"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-020",
+    "category": "technical",
+    "split": "dev",
+    "query": "How is Self-RAG's base critic sized relative to the two generator options?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [6],
+      "snippet": "We use Llama2 7B and 13B (Touvron et al., 2023) as our generator base LM, and we use Llama2 7B as our base critic LM"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-021",
+    "category": "numerical",
+    "split": "dev",
+    "query": "How many candidate passages does Self-RAG use by default when it decides to retrieve?",
+    "gold": {
+      "document": "2310.11511v1.pdf",
+      "pages": [6],
+      "snippet": "By default, we use the top five documents"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-022",
+    "category": "factual",
+    "split": "dev",
+    "query": "Which algorithm partitions the entity graph before GraphRAG makes group reports?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [4],
+      "snippet": "we use Leiden community detection"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-023",
+    "category": "technical",
+    "split": "dev",
+    "query": "How does GraphRAG combine the outputs derived from each report into the final answer?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [0],
+      "snippet": "all partial responses are again summarized in a final response to the user"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-024",
+    "category": "numerical",
+    "split": "dev",
+    "query": "What context budget did the authors assign to the community summary generation step?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [8],
+      "snippet": "fixed context window size of 8k tokens"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-025",
+    "category": "factual",
+    "split": "dev",
+    "query": "What tool did GraphRAG use to identify factual claims for its claim-based evaluation?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [8],
+      "snippet": "To extract factual claims, we used Claimify"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-026",
+    "category": "technical",
+    "split": "dev",
+    "query": "How does GraphRAG turn ROUGE-L into a distance for claim comparison?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [8],
+      "snippet": "distance metric used was 1 − ROUGE-L"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-027",
+    "category": "numerical",
+    "split": "dev",
+    "query": "What range of coverage preference wins did global approaches earn on podcast transcripts?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [8],
+      "snippet": "comprehensiveness win rates between 72- 83% (p<.001) for Podcast transcripts"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-028",
+    "category": "conflicting-findings",
+    "split": "dev",
+    "query": "In the global sensemaking tests, which measures favored the global approaches over vector RAG and which measure reversed that result?",
+    "gold": {
+      "document": "2404.16130v2.pdf",
+      "pages": [8],
+      "snippet": "global approaches significantly outperformed conventional vector RAG (SS) in both comprehensiveness and diversity criteria across datasets. Specifically, global approaches achieved comprehensiveness win rates between 72- 83% (p<.001) for Podcast transcripts and 72-80% (p<.001) for News articles, while diversity win rates ranged from 75-82% (p<.001) and 62-71% (p<.01) respectively. Our use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons."
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-029",
+    "category": "technical",
+    "split": "calibration",
+    "query": "Which search-work counter determines the time between two DARTH prediction checks?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [8],
+      "snippet": "distance calculations as a unit of interval"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-030",
+    "category": "factual",
+    "split": "calibration",
+    "query": "Which two index families did DARTH demonstrate its speedups on in the abstract?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [0],
+      "snippet": "without early termination for HNSW and up to 41.8x (average: 13.6x; median: 8.1x) for IVF"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-031",
+    "category": "numerical",
+    "split": "calibration",
+    "query": "What median acceleration did DARTH report over full IVF search?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [0],
+      "snippet": "41.8x (average: 13.6x; median: 8.1x) for IVF"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-032",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "What can go wrong for difficult requests when a practitioner settles on one fixed ANN search setting?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [0],
+      "snippet": "the chosen parameters may produce good recall for some queries, but bad recall for hard queries"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-033",
+    "category": "technical",
+    "split": "calibration",
+    "query": "What happens to recall prediction when neighbor distances and statistics are combined without the index counters?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [14],
+      "snippet": "using NN Distances and NN Stats without Index Metrics leads to significantly worse"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-034",
+    "category": "numerical",
+    "split": "calibration",
+    "query": "How many estimators did the DARTH authors set for their random forest comparison?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [14],
+      "snippet": "random forest model, we used 100 estimators"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-035",
+    "category": "factual",
+    "split": "calibration",
+    "query": "Which distance function is assumed when DARTH introduces its nearest-neighbor problem?",
+    "gold": {
+      "document": "2505.19001v2.pdf",
+      "pages": [4],
+      "snippet": "Euclidean distance"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-036",
+    "category": "factual",
+    "split": "calibration",
+    "query": "What optimizer trained the PARK retrieval model?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [5],
+      "snippet": "we use AdamW [44] as the model optimizer"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-037",
+    "category": "technical",
+    "split": "calibration",
+    "query": "What first-stage scoring method supplies the candidates that the PARK dense model later reranks?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [3],
+      "snippet": "lexical matching with BM25"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-038",
+    "category": "numerical",
+    "split": "calibration",
+    "query": "What damping factor did the PARK experiments set for their graph centrality baseline?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [6],
+      "snippet": "implementation of the PageRank algorithm [51] with α set to 0.85"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-039",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "What simple rule can rank papers without a learned user profile by assuming frequently referenced work is more relevant?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [6],
+      "snippet": "based on their popularity, measured by the number of citations"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-040",
+    "category": "numerical",
+    "split": "calibration",
+    "query": "By how much did PARK-H beat the runner-up in the Psychology domain on MAP@100?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [6],
+      "snippet": "ical Science, Psychology, and Physics. Specifically, it improves MAP@100 over the second-best performing model by 9%, 10%, and 9%, respectively"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-041",
+    "category": "conflicting-findings",
+    "split": "calibration",
+    "query": "In which domain did a citation-count sort beat PARK-H, reversing the pattern in the other three evaluated domains?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [6],
+      "snippet": "The only exception is in Computer Science, where the popularity-based (POP) baseline performs slightly better"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-042",
+    "category": "technical",
+    "split": "calibration",
+    "query": "How did PARK combine the candidate-generation and reranking scores for the reproduced baselines?",
+    "gold": {
+      "document": "2507.13910v1.pdf",
+      "pages": [6],
+      "snippet": "linearly combining the normalized scores from BM25, the neural re-ranker (MiniLM in our case),\n\nand the specific baseline method using a convex sum"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-043",
+    "category": "paraphrase",
+    "split": "calibration",
+    "query": "Why can independently caching retrieved pieces of text make the resulting answers worse?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [0],
+      "snippet": "lack of cross-chunk contextual information leads to a significant drop in generation quality"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-044",
+    "category": "technical",
+    "split": "calibration",
+    "query": "How does FusionRAG give each cached piece some awareness of nearby relevant material before any question arrives?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [0],
+      "snippet": "we embed information from other related text chunks into each chunk"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-045",
+    "category": "numerical",
+    "split": "calibration",
+    "query": "What first-token speedup range does FusionRAG report compared with Full Attention?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [0],
+      "snippet": "reduces TTFT by 2.66-9.39×"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-046",
+    "category": "factual",
+    "split": "calibration",
+    "query": "What model retrieved relevant documents for the authors' validation of the contextual-chunk assumption?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [9],
+      "snippet": "used BGEM3 [7] to retrieve the top-𝑛 relevant documents"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-047",
+    "category": "technical",
+    "split": "calibration",
+    "query": "What criterion decides which tokens FusionRAG recomputes at serving time?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [0],
+      "snippet": "we recompute the KVCache for tokens that the model focuses on"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-048",
+    "category": "numerical",
+    "split": "calibration",
+    "query": "What recomputed share did the authors recommend after weighing quality and efficiency?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [20],
+      "snippet": "15% represents the optimal trade-off between efficiency and quality"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-049",
+    "category": "factual",
+    "split": "calibration",
+    "query": "Which of FusionRAG’s evaluation datasets contains questions requiring as many as five hops?",
+    "gold": {
+      "document": "2601.12904v1.pdf",
+      "pages": [15],
+      "snippet": "2WikiMultiHopQA [22]: This dataset consists of up to 5-hop questions"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-050",
+    "category": "technical",
+    "split": "holdout",
+    "query": "How does s4cmb divide work among processors when simulating an observing schedule?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [1],
+      "snippet": "The code parallelisation is done over scans"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-051",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What sky pixelization does s4cmb's input signal model use?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [1],
+      "snippet": "input sky signal model in HEALPix pixelization"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-052",
+    "category": "numerical",
+    "split": "holdout",
+    "query": "What detector gain does s4cmb assume when no instrumental effects are applied?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [3],
+      "snippet": "the calibration factor (gain) is gt = 1 to preserve the calibration of the input signal"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-053",
+    "category": "technical",
+    "split": "holdout",
+    "query": "What approximation does s4cmb use to represent distortions in the shape of the instrument's beam?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [3],
+      "snippet": "Effects of beam distortions are conversely modeled through a Taylor expansion"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-054",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "What can s4cmb build from simulated detector readings if the downstream analysis requires a spatial view?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [1],
+      "snippet": "sky maps reconstructed from TODs"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-055",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What readout imperfection is injected in the demonstration comparing input, reconstructed, and residual maps?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [2],
+      "snippet": "Impact of electrical crosstalk"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-056",
+    "category": "technical",
+    "split": "holdout",
+    "query": "How are Stokes values sampled when the detector direction does not fall on a sky grid point?",
+    "gold": {
+      "document": "2104.11816v1.pdf",
+      "pages": [3],
+      "snippet": "through nearest grid point interpolation"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-057",
+    "category": "factual",
+    "split": "holdout",
+    "query": "Which corpus trained the attention variants in the NanoGPT experiment?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [4],
+      "snippet": "we use the OpenWebText dataset (Gokaslan and Cohen, 2019) for training"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-058",
+    "category": "technical",
+    "split": "holdout",
+    "query": "Which operation stands in for the value projection in Optimized Attention?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [0],
+      "snippet": "linear transformation with a slicing operation"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-059",
+    "category": "numerical",
+    "split": "holdout",
+    "query": "What range of accuracy did the attention variants reach on HellaSwag?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [4],
+      "snippet": "rates between 30% and 31%"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-060",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "Why can the reported NanoGPT results not give Super Attention a like-for-like comparison with the other designs?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [6],
+      "snippet": "NanoGPT uses full attention but Super Att. requires using a sliding window"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-061",
+    "category": "factual",
+    "split": "holdout",
+    "query": "On which GPU did the authors measure the training duration of one epoch?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [4],
+      "snippet": "seconds) of models for one epoch on an RTX 4090"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-062",
+    "category": "technical",
+    "split": "holdout",
+    "query": "What mathematical property motivates removing one of two successive linear maps?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [0],
+      "snippet": "two consecutive linear transformations do not introduce non-linearity"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-063",
+    "category": "numerical",
+    "split": "holdout",
+    "query": "What percentage reduction in parameters accompanies the best improvement claimed for Super Attention in the abstract?",
+    "gold": {
+      "document": "2403.01643v3.pdf",
+      "pages": [0],
+      "snippet": "reducing its parameters by 25%"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-064",
+    "category": "factual",
+    "split": "holdout",
+    "query": "What weather variable do Wessel and colleagues forecast in their empirical study?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [0],
+      "snippet": "forecast models for UK wind speeds"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-065",
+    "category": "technical",
+    "split": "holdout",
+    "query": "What reference distribution is used when diagnosing overall calibration with probability integral transform values?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [1],
+      "snippet": "resemble a sample from a standard uniform distribution"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-066",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "Why did the wind study stop short of evaluating rarer extremes by raising its cutoff?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [17],
+      "snippet": "such an analysis is prohibited by data availability"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-067",
+    "category": "numerical",
+    "split": "holdout",
+    "query": "What average unweighted CRPS did the baseline EMOS model have in the regularization comparison?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [12],
+      "snippet": "average CRPS of the baseline model is 1.01"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-068",
+    "category": "technical",
+    "split": "holdout",
+    "query": "What family of distributions did the EMOS setup use when evaluating the scoring rules in closed form?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [11],
+      "snippet": "closed-form expressions of the CRPS and twCRPS for a truncated normal distribution"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-069",
+    "category": "conflicting-findings",
+    "split": "holdout",
+    "query": "How did modifying the training loss affect reliability in the extreme tail, and how can the effect reverse when judging overall calibration?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [17],
+      "snippet": "improve out-of-sample tail calibration. This can, however, come at the expense of overall probabilistic calibration and forecast skill"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-070",
+    "category": "paraphrase",
+    "split": "holdout",
+    "query": "What does the regularization approach directly discourage during training, as distinct from weighting a scoring rule?",
+    "gold": {
+      "document": "2506.13687v2.pdf",
+      "pages": [17],
+      "snippet": "miscalibration could be penalized more directly by adding a measure of (tail) miscalibration as a regularization term"
+    },
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-071",
+    "category": "methodology-comparison",
+    "split": "dev",
+    "query": "How do Ragas and ARES differ in whether they require human labels to produce their respective evaluations?",
+    "gold": [
+      {
+        "document": "2309.15217v2.pdf",
+        "pages": [0],
+        "snippet": "without having to rely on ground truth human annotations"
+      },
+      {
+        "document": "2311.09476v2.pdf",
+        "pages": [0],
+        "snippet": "lizes a small set of human-annotated datapoints for prediction-powered inference"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-072",
+    "category": "methodology-comparison",
+    "split": "dev",
+    "query": "How do Self-RAG and GraphRAG differ in the point at which they produce the material that guides an answer?",
+    "gold": [
+      {
+        "document": "2310.11511v1.pdf",
+        "pages": [0],
+        "snippet": "outputs a retrieval token that calls a retriever model on demand"
+      },
+      {
+        "document": "2404.16130v2.pdf",
+        "pages": [0],
+        "snippet": "generate community summaries for all groups of closely related entities"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-073",
+    "category": "multi-document",
+    "split": "dev",
+    "query": "Which language model family underlies Self-RAG’s generator, and which model did the GraphRAG authors use for their comparison with vector RAG?",
+    "gold": [
+      {
+        "document": "2310.11511v1.pdf",
+        "pages": [6],
+        "snippet": "We use Llama2 7B and 13B (Touvron et al., 2023) as our generator base LM"
+      },
+      {
+        "document": "2404.16130v2.pdf",
+        "pages": [1],
+        "snippet": "GPT-4 as the LLM"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-074",
+    "category": "hard-negative",
+    "split": "dev",
+    "query": "What per-document ARES faithfulness scores did the GraphRAG authors report for their news-article collection?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-075",
+    "category": "hard-negative",
+    "split": "dev",
+    "query": "How much did swapping Ragas's embedding model for SPECTER2 change WikiEval answer relevance agreement?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-076",
+    "category": "hard-negative",
+    "split": "dev",
+    "query": "How many expert fact-checkers audited the citations in Self-RAG's ASQA outputs?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-077",
+    "category": "hard-negative",
+    "split": "dev",
+    "query": "What did an ARES ablation find when it replaced DeBERTa with ModernBERT while holding training data fixed?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-078",
+    "category": "hard-negative",
+    "split": "dev",
+    "query": "What additional memory per query did GraphRAG report for indexing Japanese transcripts with entity aliases?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-079",
+    "category": "hard-negative",
+    "split": "dev",
+    "query": "What was GraphRAG's news diversity win rate against Self-RAG 13B using the same judge and news queries?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-080",
+    "category": "unanswerable",
+    "split": "dev",
+    "query": "Which phase-change material stored thermal energy in the building's seasonal heating system?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-081",
+    "category": "unanswerable",
+    "split": "dev",
+    "query": "What fraction of the surveyed coral colonies bleached after the second marine heatwave?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-082",
+    "category": "unanswerable",
+    "split": "dev",
+    "query": "What was the mean time to germination for seeds stored at subzero temperature?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-083",
+    "category": "methodology-comparison",
+    "split": "calibration",
+    "query": "Which efficiency measure does DARTH use to schedule prediction checks, and what signal does FusionRAG use to select token caches for recomputation?",
+    "gold": [
+      {
+        "document": "2505.19001v2.pdf",
+        "pages": [8],
+        "snippet": "distance calculations as a unit of interval"
+      },
+      {
+        "document": "2601.12904v1.pdf",
+        "pages": [0],
+        "snippet": "we recompute the KVCache for tokens that the model focuses on"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-084",
+    "category": "multi-document",
+    "split": "calibration",
+    "query": "What mean acceleration did DARTH report for HNSW, and what upper bound on the share of recomputed tokens did FusionRAG use for the gains in its abstract?",
+    "gold": [
+      {
+        "document": "2505.19001v2.pdf",
+        "pages": [0],
+        "snippet": "14.6x (average: 6.8x; median: 5.7x) faster than the search without early termination for HNSW"
+      },
+      {
+        "document": "2601.12904v1.pdf",
+        "pages": [0],
+        "snippet": "By recomputing fewer than 15% of the tokens"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-085",
+    "category": "multi-document",
+    "split": "calibration",
+    "query": "What lexical scoring method produces PARK candidates and what model retrieves related chunks in FusionRAG's contextual similarity experiment?",
+    "gold": [
+      {
+        "document": "2507.13910v1.pdf",
+        "pages": [3],
+        "snippet": "lexical matching with BM25 to retrieve an initial set of documents"
+      },
+      {
+        "document": "2601.12904v1.pdf",
+        "pages": [9],
+        "snippet": "used BGEM3 [7] to retrieve the top-𝑛 relevant documents"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-086",
+    "category": "hard-negative",
+    "split": "calibration",
+    "query": "What recall did DARTH achieve on the T2I100M subset of queries whose labels were typed on mobile devices?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-087",
+    "category": "hard-negative",
+    "split": "calibration",
+    "query": "What was DARTH's p99 latency when running IVF on the same index simultaneously with 1,000 active queries?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-088",
+    "category": "hard-negative",
+    "split": "calibration",
+    "query": "What MAP@100 did PARK-H reach on biomedical papers after citation edges from retracted papers were removed?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-089",
+    "category": "hard-negative",
+    "split": "calibration",
+    "query": "How long does it take PARK to incorporate a new citation edge without rebuilding the original index?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-090",
+    "category": "hard-negative",
+    "split": "calibration",
+    "query": "How much did cross-chunk cache reuse shorten the time to first token for Spanish questions on 2WikiMultiHopQA?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-091",
+    "category": "hard-negative",
+    "split": "calibration",
+    "query": "What change in normalized F1 did FusionRAG measure after recomputing tokens preferentially at paragraph boundaries?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-092",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "How many ridership surveys did the regional railway run after opening its express line?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-093",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "What share of the expedition's sediment cores contained volcanic ash?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-094",
+    "category": "unanswerable",
+    "split": "calibration",
+    "query": "How did covered boardwalks affect pedestrian traffic in the rainy season?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-095",
+    "category": "methodology-comparison",
+    "split": "holdout",
+    "query": "How did the CMB simulation paper and the UK wind study each account for deviations from an ideal signal or forecast?",
+    "gold": [
+      {
+        "document": "2104.11816v1.pdf",
+        "pages": [0],
+        "snippet": "inject in these realistic instrumental systematics effect"
+      },
+      {
+        "document": "2506.13687v2.pdf",
+        "pages": [17],
+        "snippet": "miscalibration could be penalized more directly by adding a measure of (tail) miscalibration as a regularization term"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-096",
+    "category": "multi-document",
+    "split": "holdout",
+    "query": "Which compilation interface lets s4cmb call Fortran from Python, and what hardware was used for the attention paper’s reported per-epoch times?",
+    "gold": [
+      {
+        "document": "2104.11816v1.pdf",
+        "pages": [0],
+        "snippet": "Fortran with f2py"
+      },
+      {
+        "document": "2403.01643v3.pdf",
+        "pages": [4],
+        "snippet": "of models for one epoch on an RTX 4090"
+      }
+    ],
+    "kind": "answerable"
+  },
+  {
+    "id": "v3-097",
+    "category": "hard-negative",
+    "split": "holdout",
+    "query": "How much does the s4cmb crosstalk simulation change when a nonlinear readout model replaces its linear mixing model?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-098",
+    "category": "hard-negative",
+    "split": "holdout",
+    "query": "What value did the s4cmb authors fit for the gain drift of the fifth detector in their Polarbear simulation?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-099",
+    "category": "hard-negative",
+    "split": "holdout",
+    "query": "How large was the Super Attention speedup on an Apple M4 when tested with the authors' translation corpus?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-100",
+    "category": "hard-negative",
+    "split": "holdout",
+    "query": "What HellaSwag score did Optimized Attention obtain after an eight-bit quantization, with training unchanged?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-101",
+    "category": "hard-negative",
+    "split": "holdout",
+    "query": "What tail calibration gain did the UK wind study obtain on offshore sites withheld from training?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-102",
+    "category": "hard-negative",
+    "split": "holdout",
+    "query": "How many additional false warnings did the wind forecast regularizer produce at the 99.9th percentile threshold?",
+    "gold": null,
+    "kind": "hard-negative"
+  },
+  {
+    "id": "v3-103",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "Which technique measured water content in the sandstone samples?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-104",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "How far from the nest did the tracked puffins usually find food?",
+    "gold": null,
+    "kind": "unanswerable"
+  },
+  {
+    "id": "v3-105",
+    "category": "unanswerable",
+    "split": "holdout",
+    "query": "What was the peak salinity at the river mouth after the winter flood?",
+    "gold": null,
+    "kind": "unanswerable"
+  }
+]

@@ -60,5 +60,68 @@
       ],
       "sha256": "e165836960d804b3db6dca7ccccaadd5ff0592749db845d95107a63630265514"
     }
+  ],
+  "v3Additions": [
+    {
+      "file": "2310.11511v1.pdf",
+      "url": "https://arxiv.org/abs/2310.11511v1",
+      "version": 1,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "authors": ["Asai, Akari", "Wu, Zeqiu", "Wang, Yizhong", "Sil, Avirup", "Hajishirzi, Hannaneh"],
+      "sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978"
+    },
+    {
+      "file": "2404.16130v2.pdf",
+      "url": "https://arxiv.org/abs/2404.16130v2",
+      "version": 2,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "authors": [
+        "Edge, Darren",
+        "Trinh, Ha",
+        "Cheng, Newman",
+        "Bradley, Joshua",
+        "Chao, Alex",
+        "Mody, Apurva",
+        "Truitt, Steven",
+        "Metropolitansky, Dasha",
+        "Ness, Robert Osazuwa",
+        "Larson, Jonathan"
+      ],
+      "sha256": "730f1a9f38d16689900969a3eeeb1b31e45eda1dcc1f37a043afa90aff76c867"
+    },
+    {
+      "file": "2104.11816v1.pdf",
+      "url": "https://arxiv.org/abs/2104.11816v1",
+      "version": 1,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Simulating instrumental systematics of Cosmic Microwave Background experiments with s4cmb",
+      "authors": ["Fabbian, Giulio", "Peloton, Julien"],
+      "sha256": "813ab0d6164a1df6c1d8f7448b17b9d6e1d6f9bfc81234d8b1036e44f521fc7f"
+    },
+    {
+      "file": "2403.01643v3.pdf",
+      "url": "https://arxiv.org/abs/2403.01643v3",
+      "version": 3,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Cost-Effective Attention Mechanisms for Low Resource Settings: Necessity & Sufficiency of Linear Transformations",
+      "authors": ["Hosseini, Peyman", "Hosseini, Mehran", "Castro, Ignacio", "Purver, Matthew"],
+      "sha256": "9421343db0aa908d5a499fcdb31acd4dcaac55ff32893a55736b6386739df78f"
+    },
+    {
+      "file": "2506.13687v2.pdf",
+      "url": "https://arxiv.org/abs/2506.13687v2",
+      "version": 2,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Enforcing tail calibration when training probabilistic forecast models",
+      "authors": ["Wessel, Jakob Benjamin", "Schillinger, Maybritt", "Kwasniok, Frank", "Allen, Sam"],
+      "sha256": "073b482ebdff8d5bb076be9172622b3be5c665877d7459773ffe4ec41d85a642"
+    }
   ]
 }
