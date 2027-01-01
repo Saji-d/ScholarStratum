@@ -84,6 +84,10 @@ export function buildOpenAlexUrl(query: SearchQuery, apiKey?: string): string {
 async function fetchOpenAlexJson(url: string) {
   "use cache";
   cacheLife("hours");
+  if (process.env.SS_FIXTURES === "1" && !process.env.VERCEL) {
+    const { topicWorks, ragasWork } = await import("./fixtures/openalex");
+    return url.includes("/works/doi:") ? ragasWork : { meta: { count: topicWorks.length }, results: topicWorks };
+  }
   const res = await fetch(url, {
     signal: AbortSignal.timeout(8000),
     headers: { "User-Agent": "ScholarStratum (+https://github.com/Saji-d/ScholarStratum)" },

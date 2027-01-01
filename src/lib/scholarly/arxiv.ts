@@ -65,6 +65,11 @@ export function parseArxivFeed(xml: string): { papers: Paper[]; total?: number }
 async function fetchArxivFeed(url: string): Promise<string> {
   "use cache";
   cacheLife("hours");
+  if (process.env.SS_FIXTURES === "1" && !process.env.VERCEL) {
+    if (url.includes("zzfailarxivzz")) throw new Error("arXiv fixture failure");
+    const { topicFeed, ragasFeed } = await import("./fixtures/arxiv");
+    return url.includes("id_list=") ? ragasFeed : topicFeed;
+  }
   const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`arXiv HTTP ${res.status}`);
   return res.text();

@@ -56,6 +56,13 @@ export function mapCrossrefWork(input: any): Paper | null {
 async function fetchLookupJson(url: string): Promise<any> {
   "use cache";
   cacheLife("hours");
+  if (process.env.SS_FIXTURES === "1" && !process.env.VERCEL) {
+    const [{ ragasWork }, { ragasCrossref }] = await Promise.all([
+      import("./fixtures/openalex"),
+      import("./fixtures/crossref"),
+    ]);
+    return url.includes("api.crossref.org") ? ragasCrossref : ragasWork;
+  }
   const response = await fetch(url, {
     signal: AbortSignal.timeout(8000),
     headers: { "User-Agent": "ScholarStratum (+https://github.com/Saji-d/ScholarStratum)" },
@@ -68,6 +75,10 @@ async function fetchLookupJson(url: string): Promise<any> {
 async function fetchLookupText(url: string): Promise<string> {
   "use cache";
   cacheLife("hours");
+  if (process.env.SS_FIXTURES === "1" && !process.env.VERCEL) {
+    const { ragasFeed } = await import("./fixtures/arxiv");
+    return ragasFeed;
+  }
   const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`${response.status === 404 ? "Not found" : `HTTP ${response.status}`}`);
   return response.text();
