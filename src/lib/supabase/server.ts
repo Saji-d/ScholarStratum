@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { supabaseEnv } from "./env";
 
 /**
@@ -10,6 +11,8 @@ import { supabaseEnv } from "./env";
 export async function createSupabaseServer() {
   const env = supabaseEnv();
   if (!env) return null;
+  // Session reads are request-time work; make that explicit before auth-js touches the clock.
+  await connection();
   const store = await cookies();
   return createServerClient(env.url, env.key, {
     cookies: {

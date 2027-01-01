@@ -20,12 +20,12 @@ export async function proxy(request: NextRequest) {
   });
   await supabase.auth.getUser();
 
-  if (request.nextUrl.pathname.startsWith("/library")) {
+  if (/^\/(library|documents)(\/|$)/.test(request.nextUrl.pathname)) {
     response.headers.set("Cache-Control", "private, no-store");
   }
   return response;
 }
 
 export const config = {
-  matcher: ["/library/:path*", "/auth/:path*", "/sign-in", "/search"],
+  matcher: ["/library/:path*", "/documents/:path*", "/api/documents", "/auth/:path*", "/sign-in", "/search"],
 };
