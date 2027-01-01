@@ -6,7 +6,7 @@ export function SearchBox({ defaultValue = "", autoFocus = false }: { defaultVal
       </label>
       <svg
         viewBox="0 0 20 20"
-        className="text-ink-faint pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
+        className="text-ink-faint pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 sm:left-4"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"
@@ -21,14 +21,14 @@ export function SearchBox({ defaultValue = "", autoFocus = false }: { defaultVal
         type="search"
         defaultValue={defaultValue}
         autoFocus={autoFocus}
-        placeholder="Search by topic, question, author or DOI"
+        placeholder="Topic, author or DOI"
         autoComplete="off"
         maxLength={300}
-        className="border-rule bg-paper-raised placeholder:text-ink-faint focus:border-slate h-13 w-full rounded-xl border pr-28 pl-12 text-base shadow-[0_1px_0_var(--rule)] transition-colors outline-none"
+        className="border-rule bg-paper-raised placeholder:text-ink-faint focus:border-slate h-13 w-full rounded-xl border pr-[5.2rem] pl-10 text-base shadow-[0_1px_0_var(--rule)] transition-colors outline-none sm:pr-28 sm:pl-12"
       />
       <button
         type="submit"
-        className="bg-ink text-paper absolute top-1/2 right-1.5 -translate-y-1/2 rounded-lg px-4 py-2 text-sm font-medium transition-opacity hover:opacity-90"
+        className="bg-ink text-paper absolute top-1/2 right-1.5 -translate-y-1/2 rounded-lg px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90 sm:px-4"
       >
         Search
       </button>

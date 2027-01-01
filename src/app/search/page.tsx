@@ -1,151 +1,273 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
+import { WorkspaceCard, PaperWorkspace } from "@/components/paper-workspace";
 import { SearchBox } from "@/components/search-box";
-import { PaperCard } from "@/components/paper-card";
-import { parseSearchParams, searchPapers } from "@/lib/scholarly/search";
-import type { SearchQuery } from "@/lib/scholarly/types";
+import { Button, Chip, Skeleton } from "@/components/ui/controls";
+import { getSavedKeyMap } from "@/lib/library/queries";
+import { searchArxiv } from "@/lib/scholarly/arxiv";
+import { detectIdentifier } from "@/lib/scholarly/identifiers";
+import { lookupIdentifier } from "@/lib/scholarly/lookup";
+import { fuseRankedLists } from "@/lib/scholarly/merge";
+import { searchOpenAlex } from "@/lib/scholarly/openalex";
+import { parseSearchParams } from "@/lib/scholarly/search";
+import type { Paper, SearchQuery, SourceResult } from "@/lib/scholarly/types";
 
 export const metadata: Metadata = { title: "Discover" };
 
-const SOURCE_NAME = { openalex: "OpenAlex", arxiv: "arXiv" } as const;
+const SOURCES = { openalex: "OpenAlex", arxiv: "arXiv" };
+type SavedMap = Awaited<ReturnType<typeof getSavedKeyMap>>;
 
-async function Results({ query }: { query: SearchQuery }) {
-  const res = await searchPapers(query);
-  const failed = res.perSource.filter((s) => s.error);
-
+function matchFilters(paper: Paper, query: SearchQuery) {
   return (
-    <div>
-      <div className="border-rule text-ink-faint flex flex-wrap items-center gap-x-4 gap-y-1 border-b pb-3 text-sm">
-        <span>
-          <span className="text-ink font-medium">{res.papers.length}</span> results merged from{" "}
-          {res.perSource.map((s, i) => (
-            <span key={s.source}>
-              {i > 0 && " + "}
-              {SOURCE_NAME[s.source]}
-              {!s.error && <span className="font-mono text-xs"> ({s.returned})</span>}
-            </span>
-          ))}
-        </span>
-        <span className="font-mono text-xs">metadata only · ranked by reciprocal rank fusion</span>
-      </div>
-
-      {failed.length > 0 && (
-        <p role="status" className="border-clay/40 bg-clay/5 text-ink-soft mt-4 rounded-lg border px-4 py-3 text-sm">
-          {failed.map((f) => `${SOURCE_NAME[f.source]} did not respond (${f.error}).`).join(" ")} Results below come
-          from the remaining sources only.
-        </p>
-      )}
-
-      {res.papers.length === 0 ? (
-        <div className="py-16 text-center">
-          <p className="font-serif text-2xl">Nothing in these sources matched.</p>
-          <p className="text-ink-soft mt-2">Try broader terms, remove the year filter, or paste a DOI or arXiv ID.</p>
-        </div>
-      ) : (
-        <ol className="divide-rule divide-y">
-          {res.papers.map((p) => (
-            <li key={p.key}>
-              <PaperCard paper={p} />
-            </li>
-          ))}
-        </ol>
-      )}
-    </div>
+    (!query.openAccessOnly || paper.openAccess.isOpen) &&
+    (!query.fromYear || (paper.year !== undefined && paper.year >= query.fromYear)) &&
+    (!query.toYear || (paper.year !== undefined && paper.year <= query.toYear))
   );
 }
 
-function ResultsSkeleton() {
+function ResultList({ papers, saved }: { papers: Paper[]; saved: SavedMap }) {
   return (
-    <div aria-busy="true" aria-label="Loading results" className="space-y-6 pt-4">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="animate-pulse space-y-2">
-          <div className="bg-paper-sunken h-5 w-3/4 rounded" />
-          <div className="bg-paper-sunken h-3 w-1/3 rounded" />
-          <div className="bg-paper-sunken h-3 w-full rounded" />
-        </div>
+    <ol className="space-y-3">
+      {papers.map((paper) => (
+        <li key={paper.key}>
+          <WorkspaceCard paper={paper} saved={saved} />
+        </li>
       ))}
+    </ol>
+  );
+}
+
+async function SourceStatus({ result }: { result: Promise<SourceResult> }) {
+  const { source, papers, error, ms } = await result;
+  const status = error ? (/timed?\s*out|timeout/i.test(error) ? "timed out" : "failed") : `${papers.length} results`;
+  return (
+    <Chip tone={error ? "warn" : "good"}>
+      {SOURCES[source]} · {status} · {ms} ms
+    </Chip>
+  );
+}
+
+async function Preview({ result, saved }: { result: Promise<SourceResult>; saved: Promise<SavedMap> }) {
+  const [response, map] = await Promise.all([result, saved]);
+  if (!response.papers.length) return null;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-ink-soft text-sm">
+        Showing {SOURCES[response.source]} results while the combined ranking loads.
+      </h2>
+      <ResultList papers={fuseRankedLists([response.papers])} saved={map} />
+    </section>
+  );
+}
+
+async function FinalResults({ results, saved }: { results: Promise<SourceResult>[]; saved: Promise<SavedMap> }) {
+  const [sources, map] = await Promise.all([Promise.all(results), saved]);
+  const papers = fuseRankedLists(sources.map((source) => source.papers)).slice(0, 30);
+  const failed = sources.filter(({ error }) => error).length;
+  return (
+    <section data-final-results className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2" role="status">
+        <Chip>{failed === 2 ? "Sources unavailable" : "Ranking final"}</Chip>
+        <span className="text-ink-soft text-sm">
+          {papers.length} {papers.length === 1 ? "result" : "results"}
+          {failed === 1 ? " from the available source" : " after deduplication"}
+        </span>
+      </div>
+      {papers.length ? (
+        <ResultList papers={papers} saved={map} />
+      ) : (
+        <div className="border-rule bg-paper-raised rounded-xl border p-5">
+          <h2 className="font-serif text-2xl">
+            {failed === 2 ? "Couldn’t reach the search sources" : "No papers matched"}
+          </h2>
+          <p className="text-ink-soft mt-2 text-sm">
+            {failed === 2 ? "Try searching again in a moment." : "Try broader keywords or remove a filter."}
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+async function ExactMatch({ q, saved }: { q: string; saved: Promise<SavedMap> }) {
+  const identifier = detectIdentifier(q);
+  const id = identifier?.kind === "doi" ? identifier.value : undefined;
+  const arxivId = id?.match(/^10\.48550\/arxiv\.(.+)$/)?.[1];
+  const preprint = arxivId ? await lookupIdentifier(`arXiv:${arxivId}`) : undefined;
+  const result =
+    id && preprint?.paper
+      ? { ...preprint, source: "arxiv" as const, paper: { ...preprint.paper, key: `doi:${id}`, doi: id } }
+      : await lookupIdentifier(q);
+  return (
+    <section
+      aria-label="Exact identifier lookup"
+      className="border-rule border-l-ochre mb-5 space-y-3 rounded-xl border-l-2 pl-3"
+    >
+      <h2 className="font-serif text-2xl">Exact match</h2>
+      {result.paper ? (
+        <WorkspaceCard paper={result.paper} saved={await saved} source={result.source} />
+      ) : (
+        <p role="status" className="text-ink-soft text-sm [overflow-wrap:anywhere]">
+          {result.error && /HTTP (?!404)|timeout|timed out|fetch failed|abort/i.test(result.error)
+            ? "Exact lookup could not be completed. Try the identifier again later."
+            : result.kind === "doi"
+              ? "No record found for this DOI in OpenAlex/Crossref."
+              : "No record found for this identifier in arXiv."}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function SearchResults({ query }: { query: SearchQuery }) {
+  const filter = (result: SourceResult) => ({
+    ...result,
+    papers: result.papers.filter((paper) => matchFilters(paper, query)),
+  });
+  const openalex = searchOpenAlex({ ...query, limit: 20 }).then(filter);
+  const arxiv = searchArxiv({ ...query, limit: 10 }).then(filter);
+  const saved = getSavedKeyMap();
+  return (
+    <div className="mt-6">
+      <div aria-live="polite" className="mb-4 flex flex-wrap gap-2">
+        <Suspense fallback={<Chip>OpenAlex · loading</Chip>}>
+          <SourceStatus result={openalex} />
+        </Suspense>
+        <Suspense fallback={<Chip>arXiv · loading</Chip>}>
+          <SourceStatus result={arxiv} />
+        </Suspense>
+      </div>
+      <PaperWorkspace>
+        {detectIdentifier(query.q) && (
+          <Suspense
+            fallback={
+              <p role="status" className="text-ink-soft mb-4 text-sm">
+                Looking up the exact identifier…
+              </p>
+            }
+          >
+            <ExactMatch q={query.q} saved={saved} />
+          </Suspense>
+        )}
+        <div className="search-streams">
+          <div data-preview-results className="space-y-3">
+            <Suspense fallback={null}>
+              <Preview result={openalex} saved={saved} />
+            </Suspense>
+            <Suspense fallback={null}>
+              <Preview result={arxiv} saved={saved} />
+            </Suspense>
+          </div>
+          <Suspense
+            fallback={
+              <div data-rank-loading className="space-y-2">
+                <p className="text-ink-soft text-sm" role="status">
+                  Combining source rankings…
+                </p>
+                <Skeleton />
+              </div>
+            }
+          >
+            <FinalResults results={[openalex, arxiv]} saved={saved} />
+          </Suspense>
+        </div>
+      </PaperWorkspace>
     </div>
   );
 }
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-4xl px-5 py-10">
-          <SearchBox />
-        </div>
-      }
-    >
-      <SearchView searchParams={searchParams} />
-    </Suspense>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="mb-4 font-serif text-4xl tracking-tight sm:text-5xl">Discover papers</h1>
+      <Suspense
+        fallback={
+          <>
+            <SearchBox />
+            <div className="mt-6">
+              <Skeleton />
+            </div>
+          </>
+        }
+      >
+        <SearchView searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 }
 
 async function SearchView({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
-  const query = parseSearchParams(await searchParams);
-
+  const raw = await searchParams;
+  await connection();
+  const q = Array.isArray(raw.q) ? raw.q[0] : raw.q;
+  const query = parseSearchParams({ ...raw, q: q?.slice(0, 300) });
+  const scope = "Filters apply to search results. arXiv years are filtered within the fetched batch.";
   return (
-    <div className="mx-auto max-w-4xl px-5 py-10">
-      <SearchBox defaultValue={query.q} autoFocus={!query.q} />
-      <form action="/search" className="text-ink-soft mt-3 flex flex-wrap items-center gap-3 text-sm">
-        <input type="hidden" name="q" value={query.q} />
-        <label className="flex items-center gap-2">
-          From
-          <input
-            name="from"
-            type="number"
-            inputMode="numeric"
-            min={1600}
-            max={2100}
-            defaultValue={query.fromYear}
-            placeholder="year"
-            className="border-rule bg-paper-raised w-20 rounded-md border px-2 py-1"
-          />
-        </label>
-        <label className="flex items-center gap-2">
-          to
-          <input
-            name="to"
-            type="number"
-            inputMode="numeric"
-            min={1600}
-            max={2100}
-            defaultValue={query.toYear}
-            placeholder="year"
-            className="border-rule bg-paper-raised w-20 rounded-md border px-2 py-1"
-          />
-        </label>
-        <label className="flex items-center gap-2">
-          <input
-            name="oa"
-            type="checkbox"
-            value="1"
-            defaultChecked={query.openAccessOnly}
-            className="accent-[var(--slate)]"
-          />
-          Open access only
-        </label>
-        <button type="submit" className="border-rule hover:bg-paper-sunken rounded-md border px-3 py-1">
-          Apply
-        </button>
-      </form>
-
-      <div className="mt-8">
-        {query.q ? (
-          <Suspense key={JSON.stringify(query)} fallback={<ResultsSkeleton />}>
-            <Results query={query} />
-          </Suspense>
-        ) : (
-          <div className="text-ink-soft py-12">
-            <h1 className="text-ink font-serif text-3xl">Discover research</h1>
-            <p className="mt-3 max-w-xl leading-relaxed">
-              Search open scholarly metadata from OpenAlex and arXiv in one place. Results are deduplicated by DOI,
-              arXiv ID and title, and every entry shows which source reported it.
+    <>
+      <SearchBox key={query.q} defaultValue={query.q} />
+      {query.q ? (
+        <>
+          <form
+            key={JSON.stringify(query)}
+            action="/search"
+            aria-label="Filter search results"
+            className="border-rule text-ink-soft mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-4 text-sm"
+          >
+            <input type="hidden" name="q" value={query.q} />
+            {(
+              [
+                ["from", "From", query.fromYear],
+                ["to", "To", query.toYear],
+              ] as const
+            ).map(([name, label, value]) => (
+              <label key={name} className="flex items-center gap-2">
+                {label}
+                <input
+                  name={name}
+                  aria-label={`${label} year`}
+                  type="number"
+                  inputMode="numeric"
+                  min={1600}
+                  max={2100}
+                  placeholder="Year"
+                  defaultValue={value}
+                  className="bg-paper-raised border-rule h-9 w-19 rounded-md border px-2"
+                />
+              </label>
+            ))}
+            <label className="flex min-h-9 items-center gap-2">
+              <input
+                name="oa"
+                type="checkbox"
+                value="1"
+                defaultChecked={query.openAccessOnly}
+                className="accent-[var(--slate)]"
+              />{" "}
+              Open access only
+            </label>
+            <Button type="submit">Apply filters</Button>
+            {(query.fromYear || query.toYear || query.openAccessOnly) && (
+              <Link href={`/search?q=${encodeURIComponent(query.q)}`} className="underline underline-offset-3">
+                Clear
+              </Link>
+            )}
+            <p className="text-ink-faint w-full text-xs">
+              {scope}
+              {detectIdentifier(query.q) && " Exact lookup is separate."}
             </p>
-          </div>
-        )}
-      </div>
-    </div>
+          </form>
+          <SearchResults key={JSON.stringify(query)} query={query} />
+        </>
+      ) : (
+        <div className="border-rule bg-paper-raised mt-6 rounded-xl border p-5">
+          <h2 className="font-serif text-2xl">Start with a topic or identifier</h2>
+          <p className="text-ink-soft mt-2 text-sm">
+            Search OpenAlex and arXiv together, or enter a DOI or arXiv ID to look up a specific paper.
+          </p>
+        </div>
+      )}
+    </>
   );
 }
