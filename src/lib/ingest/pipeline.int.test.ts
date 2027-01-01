@@ -198,16 +198,16 @@ describe.skipIf(!enabled)("document ingestion pipeline (local stack)", () => {
       const failedHybrid = await evidence.searchEvidence(
         erin.client,
         erin.id,
-        "zzfailembedzz retrieval",
+        'zzfailembedzz OR "page attribution"',
         null,
         "hybrid",
       );
-      expect(failedHybrid).toMatchObject({ ok: true, mode: "lexical", degraded: true });
+      expect(failedHybrid).toMatchObject({ ok: true, mode: "lexical", degraded: true, insufficient: false });
 
       await fill("search-inv-day", BUDGETS.searchInvocationsPerDay);
       const r = await evidence.searchEvidence(erin.client, erin.id, "retrieval evaluation passages", null, "semantic");
       expect(r.ok).toBe(true);
-      const spentHybrid = await evidence.searchEvidence(erin.client, erin.id, "retrieval", null, "hybrid");
+      const spentHybrid = await evidence.searchEvidence(erin.client, erin.id, '"page attribution"', null, "hybrid");
       expect(spentHybrid).toMatchObject({ ok: true, mode: "lexical", degraded: true });
       expect(spentHybrid.ok && spentHybrid.passages.length).toBeGreaterThan(0);
       if (r.ok) {
