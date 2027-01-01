@@ -4,9 +4,9 @@ import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { chunkDocument } from "@/lib/documents/chunk";
 import { extractPdf } from "@/lib/documents/extract";
 import { PdfError, validatePdf, type PdfErrorCode } from "@/lib/documents/validate";
-import { EMBED_BATCH, LIMITS, MAX_ATTEMPTS } from "./config";
+import { BUDGETS, DAY_SECONDS, EMBED_BATCH, LIMITS, MAX_ATTEMPTS, MONTH_SECONDS } from "./config";
 import { EmbeddingError, embeddingProvider, toVectorLiteral } from "./embed";
-import { consumeQuota } from "./quota";
+import { capacityStatus, consumeQuota, reserveQuota } from "./quota";
 import { normalizeArxivId, normalizeDoi } from "@/lib/scholarly/identifiers";
 import { lookupIdentifier } from "@/lib/scholarly/lookup";
 
@@ -17,7 +17,7 @@ import { lookupIdentifier } from "@/lib/scholarly/lookup";
  * embedding are embedded, and a row lock on the job prevents two workers embedding the same document.
  */
 
-export type RegisterError = PdfErrorCode | "quota_uploads" | "quota_documents" | "unavailable" | "storage";
+export type RegisterError = PdfErrorCode | "quota_uploads" | "quota_documents" | "unavailable" | "storage" | "capacity";
 export type RegisterResult = { ok: true; documentId: string; duplicate: boolean } | { ok: false; error: RegisterError };
 
 const PDF_MAGIC = [0x25, 0x50, 0x44, 0x46, 0x2d]; // %PDF-
@@ -78,6 +78,17 @@ export async function registerUpload(userId: string, filename: string, bytes: Ui
 
   const { count } = await admin.from("documents").select("id", { count: "exact", head: true }).eq("user_id", userId);
   if ((count ?? 0) >= LIMITS.maxDocumentsPerUser) return { ok: false, error: "quota_documents" };
+
+  // Project-wide capacity: stop accepting documents well below the free plan's database and storage
+  // limits. Unknown capacity is treated as full.
+  const capacity = await capacityStatus();
+  if (
+    !capacity ||
+    capacity.databaseBytes >= BUDGETS.maxDatabaseBytes ||
+    capacity.storedBytes + bytes.length > BUDGETS.maxStoredBytes ||
+    capacity.passages + LIMITS.maxPassagesPerDocument > BUDGETS.maxPassagesGlobal
+  )
+    return { ok: false, error: "capacity" };
 
   const valid = await validatePdf(bytes, {
     maxBytes: LIMITS.maxBytes,
@@ -278,11 +289,33 @@ export async function advanceDocument(documentId: string, userId: string, budget
         .limit(EMBED_BATCH * 4);
       if (!pending || pending.length === 0) break;
 
-      const cost = pending.length;
-      const userOk = await consumeQuota(`user:${userId}`, "embed", LIMITS.embeddedPassagesPerUserPerDay, 86_400, cost);
-      const globalOk =
-        userOk && (await consumeQuota("global", "embed", LIMITS.embeddedPassagesGlobalPerDay, 86_400, cost));
-      if (!userOk || !globalOk) {
+      // Reserve before calling: passages against the user's daily allowance, invocations (what the
+      // provider bills) against the project-wide daily and monthly ingestion budgets. All or nothing.
+      const invocations = Math.ceil(pending.length / EMBED_BATCH);
+      const reserved = await reserveQuota([
+        {
+          key: `user:${userId}`,
+          bucket: "embed",
+          limit: LIMITS.embeddedPassagesPerUserPerDay,
+          window: DAY_SECONDS,
+          cost: pending.length,
+        },
+        {
+          key: "global",
+          bucket: "ingest-inv-day",
+          limit: BUDGETS.ingestInvocationsPerDay,
+          window: DAY_SECONDS,
+          cost: invocations,
+        },
+        {
+          key: "global",
+          bucket: "ingest-inv-month",
+          limit: BUDGETS.ingestInvocationsPerMonth,
+          window: MONTH_SECONDS,
+          cost: invocations,
+        },
+      ]);
+      if (!reserved) {
         await admin.from("ingestion_jobs").update({ locked_until: null }).eq("id", job.id);
         return { ...(await snapshot(admin, documentId)), quota: true };
       }

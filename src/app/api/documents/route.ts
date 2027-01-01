@@ -12,6 +12,7 @@ const STATUS: Record<string, number> = {
   malformed: 422,
   quota_uploads: 429,
   quota_documents: 429,
+  capacity: 503,
   unavailable: 503,
   storage: 500,
 };

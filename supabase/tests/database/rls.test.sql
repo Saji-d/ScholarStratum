@@ -71,7 +71,7 @@ select throws_ok($$ insert into public.notes (saved_paper_id, body)
                    values ((select id from public.papers limit 1), 'x') $$, null, null,
   'Bob cannot attach a note to a row he does not own');
 
-select is((select count(*)::int from public.papers), 1, 'signed-in users can read shared metadata');
+select is((select count(*)::int from public.papers where key = 'doi:10.1234/abc'), 1, 'signed-in users can read shared metadata');
 
 -- ---------------------------------------------------------- Alice's data is intact
 select pg_temp.act_as('00000000-0000-0000-0000-00000000000a');

@@ -15,6 +15,7 @@ const uploadErrors: Record<string, string> = {
   malformed: "This PDF couldn’t be read. Try exporting it again.",
   quota_uploads: "You’ve reached the daily limit of 10 uploads.",
   quota_documents: "Your library holds up to 20 documents. Delete one to make room.",
+  capacity: "ScholarStratum has reached its document capacity for now. Try again later.",
   unavailable: "Document uploads are temporarily unavailable.",
   storage: "The PDF couldn’t be stored. Try uploading it again.",
   auth: "Your session expired. Sign in again to upload.",
@@ -87,7 +88,10 @@ export function DocumentLibrary({
         }
         const updated = { ...doc, status: step.status, embeddedCount: step.embedded, passageCount: step.total };
         if (step.quota) {
-          onChange({ ...updated, paused: "Indexing quota reached. Resume after the daily quota resets." });
+          onChange({
+            ...updated,
+            paused: "Indexing is paused because a daily indexing limit was reached. Resume later.",
+          });
           return;
         }
         if (!isProcessing(step.status) || (!doc.pageCount && step.total > 0)) {
